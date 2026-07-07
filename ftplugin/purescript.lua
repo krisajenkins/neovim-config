@@ -1,3 +1,3 @@
-vim.o.shiftwidth = 2
-vim.o.foldmethod = 'indent'
-vim.o.foldlevel = 100
+vim.opt_local.shiftwidth = 2
+vim.opt_local.foldmethod = 'indent'
+vim.opt_local.foldlevel = 100
