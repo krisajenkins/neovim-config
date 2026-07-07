@@ -27,7 +27,7 @@ set_leader_mappings({
     { keys = 'gf', fn = builtin.find_files, desc = '[F]ile finder' },
     { keys = 'gg', fn = builtin.live_grep, desc = 'Live [G]rep' },
     { keys = 'gb', fn = builtin.buffers, desc = '[B]uffer finder' },
-    { keys = 'gk', fn = builtin.keymaps, desc = '[B]uffer finder' },
+    { keys = 'gk', fn = builtin.keymaps, desc = '[K]eymaps viewer' },
     { keys = 'ga', fn = builtin.resume, desc = 'Go [A]gain (resume previous search)' },
     { keys = 'go', fn = builtin.oldfiles, desc = '[O]ld files' },
     { keys = 'gh', fn = builtin.help_tags, desc = '[H]elp (manual)' },
