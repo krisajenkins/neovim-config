@@ -17,20 +17,6 @@ convention only applies to vimscript `:set`. Fix: `vim.bo.commentstring =
 buffer; move the setup call into `lua/plugins/` (or guard it) so it runs once,
 keeping only the keymap in the ftplugin.
 
-# [ ] Resolve the dead telescope 'fzf' extension load
-
-`lua/plugins/navigation.lua` calls `pcall(telescope.load_extension, 'fzf')`
-but telescope-fzf-native.nvim is not in the `vim.pack.add` list in
-`lua/config/pack.lua`, so the pcall silently fails every startup. Either add
-`https://github.com/nvim-telescope/telescope-fzf-native.nvim` to the plugin
-list (note it needs a `make` build step, which vim.pack doesn't run — a
-post-install hook or manual step would be needed) or remove the load line.
-While in that file, fix the copy-paste description on the `gk` mapping: it
-says '[B]uffer finder' but it opens the keymaps picker.
-
-> ⚠ Needs a decision: install fzf-native (faster sorting, but requires a
-> build step outside vim.pack) or just delete the line?
-
 # [ ] Reconcile the PureScript formatter: purty vs purs-tidy
 
 `lua/plugins/editing.lua` maps `purescript = { 'purs_tidy' }` in conform, yet

@@ -20,7 +20,6 @@ telescope.setup({
 
 local builtin = require('telescope.builtin')
 
-pcall(telescope.load_extension, 'fzf')
 pcall(telescope.load_extension, 'ui-select')
 
 set_leader_mappings({

@@ -5,6 +5,24 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-07-07 (change umnpwqkn)*
+
+# [x] Resolve the dead telescope 'fzf' extension load
+
+`lua/plugins/navigation.lua` calls `pcall(telescope.load_extension, 'fzf')`
+but telescope-fzf-native.nvim is not in the `vim.pack.add` list in
+`lua/config/pack.lua`, so the pcall silently fails every startup. Either add
+`https://github.com/nvim-telescope/telescope-fzf-native.nvim` to the plugin
+list (note it needs a `make` build step, which vim.pack doesn't run — a
+post-install hook or manual step would be needed) or remove the load line.
+While in that file, fix the copy-paste description on the `gk` mapping: it
+says '[B]uffer finder' but it opens the keymaps picker.
+
+> Resolved (2026-07-07): deleted the dead `fzf` load line; the `gk` mapping
+> description was already corrected to '[K]eymaps viewer' in a separate change.
+
+---
+
 *Archived: 2026-07-07 (change tnonqnxq)*
 
 # [x] Move markdown highlight links out of ftplugin/markdown.lua
