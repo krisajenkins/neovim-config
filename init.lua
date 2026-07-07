@@ -54,9 +54,25 @@ vim.keymap.set('n', '<Leader>m', ':write<CR>:make<CR>', { desc = '[M]ake' })
 vim.keymap.set('n', '<Leader>u', ':Undotree<CR>', { desc = '[U]ndo tree' })
 
 -- Syntax highlighting customisation.
-vim.api.nvim_set_hl(0, 'Comment', { link = 'String' })
-vim.api.nvim_set_hl(0, 'IncSearch', { link = 'CurSearch' })
-vim.api.nvim_set_hl(0, '@org.keyword.todo', { link = 'PreProc' })
+-- Re-applied on every ColorScheme load so a :colorscheme change doesn't wipe
+-- them, and applied once now so they take effect immediately.
+local function apply_highlights()
+    vim.api.nvim_set_hl(0, 'Comment', { link = 'String' })
+    vim.api.nvim_set_hl(0, 'IncSearch', { link = 'CurSearch' })
+    vim.api.nvim_set_hl(0, '@org.keyword.todo', { link = 'PreProc' })
+    vim.api.nvim_set_hl(0, '@markup.heading.1.markdown', { link = 'Identifier' })
+    vim.api.nvim_set_hl(0, '@markup.heading.2.markdown', { link = 'Function' })
+    vim.api.nvim_set_hl(0, '@markup.strong.markdown_inline', { link = 'Keyword' })
+    vim.api.nvim_set_hl(0, '@markup.italic.markdown_inline', { link = 'Keyword' })
+    vim.api.nvim_set_hl(0, 'htmlComment', { link = 'Comment' })
+end
+
+vim.api.nvim_create_autocmd('ColorScheme', {
+    desc = 'Re-apply highlight customisations after a colorscheme change',
+    callback = apply_highlights,
+})
+
+apply_highlights()
 
 -- Show user-placed marks in the signcolumn (Neovim 0.12 MarkSet event)
 vim.api.nvim_create_autocmd('MarkSet', {
