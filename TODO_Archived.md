@@ -5,6 +5,23 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-07-07 (change optvrxoo)*
+
+# [x] Fix terminal keymaps never being applied in plugin/terminal.lua
+
+The `TermOpen` autocmd in `plugin/terminal.lua` defines
+`_G.set_terminal_keymaps()` but never calls it, so none of the terminal-mode
+keymaps (`jk` to escape, `<C-h/j/k/l>` window navigation, `<C-w>`) are ever
+set. Fix: drop the `_G` function wrapper entirely and set the buffer-local
+keymaps directly in the autocmd callback, using `{ buffer = ev.buf }` (the
+callback receives an `ev` argument) rather than `buffer = 0`.
+
+> Resolved (2026-07-07): removed the `_G.set_terminal_keymaps()` wrapper; the
+> `TermOpen` callback now takes `ev` and sets the buffer-local terminal keymaps
+> directly with `{ buffer = ev.buf }`, so they apply on every terminal open.
+
+---
+
 *Archived: 2026-07-07 (change umnpwqkn)*
 
 # [x] Resolve the dead telescope 'fzf' extension load

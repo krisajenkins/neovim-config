@@ -1,12 +1,3 @@
-# [ ] Fix terminal keymaps never being applied in plugin/terminal.lua
-
-The `TermOpen` autocmd in `plugin/terminal.lua` defines
-`_G.set_terminal_keymaps()` but never calls it, so none of the terminal-mode
-keymaps (`jk` to escape, `<C-h/j/k/l>` window navigation, `<C-w>`) are ever
-set. Fix: drop the `_G` function wrapper entirely and set the buffer-local
-keymaps directly in the autocmd callback, using `{ buffer = ev.buf }` (the
-callback receives an `ev` argument) rather than `buffer = 0`.
-
 # [ ] Fix broken commentstring escaping in ftplugin/lua.lua
 
 `ftplugin/lua.lua` sets `vim.bo.commentstring = '--\\ %s'`. In a Lua string
