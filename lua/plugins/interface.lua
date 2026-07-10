@@ -53,7 +53,17 @@ end, { desc = 'Jump to Char' })
 require('mini.trailspace').setup({ only_in_normal_buffers = true })
 -- Trying the native 0.12 default statusline instead of mini.statusline
 -- require('mini.statusline').setup()
-require('mini.notify').setup()
+require('mini.notify').setup({
+    window = {
+        config = function()
+            return {
+                anchor = 'SE',
+                row = vim.o.lines - vim.o.cmdheight - 1,
+                col = vim.o.columns - 1,
+            }
+        end,
+    },
+})
 require('mini.align').setup()
 
 -- Trouble (error list)
