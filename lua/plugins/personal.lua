@@ -3,7 +3,9 @@ require('oversight').setup()
 
 -- NeoJJ (dev plugin)
 local neojj = require('neojj')
-neojj.setup()
+neojj.setup({
+    diff = { inline = false, fold = true },
+})
 
 local utils = require('utils')
 local set_leader_mappings = utils.set_leader_mappings
