@@ -20,6 +20,7 @@ local parsers = {
     'unison',
     'purescript',
     'typescript',
+    'vhs',
     'vim',
     'vimdoc',
 }
