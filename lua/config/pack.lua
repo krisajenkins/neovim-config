@@ -3,6 +3,7 @@
 -- Dev plugins via runtimepath
 vim.opt.rtp:prepend('/Users/krisjenkins/Work/ThirdParty/neogit')
 vim.opt.rtp:prepend(vim.fn.expand('~/Work/Tools/nvim/oversight-nvim'))
+vim.opt.rtp:prepend(vim.fn.expand('~/Work/Tools/nvim/spacetime.nvim'))
 vim.opt.rtp:prepend(vim.fn.expand('~/Work/Tools/nvim/neojj'))
 vim.opt.rtp:prepend(vim.fn.expand('~/Work/Tools/canon-languages/nvim'))
 

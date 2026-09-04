@@ -14,3 +14,7 @@ set_leader_mappings({
     { keys = 'jl', fn = neojj.jj_log, desc = 'JJ Log' },
     { keys = 'ja', fn = neojj.jj_annotate, desc = 'JJ Annotate' },
 })
+
+-- Spacetime
+local spacetime = require('spacetime')
+spacetime.setup({})
