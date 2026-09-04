@@ -6,6 +6,7 @@ vim.g.mapleader = ','
 vim.g.maplocalleader = ','
 vim.opt.diffopt = 'iwhite,filler,context:20,algorithm:histogram,inline:word'
 vim.opt.pumborder = 'single'
+vim.opt.winborder = 'rounded'
 vim.opt.exrc = true
 vim.opt.signcolumn = 'yes'
 vim.opt.wrap = true
