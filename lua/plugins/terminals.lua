@@ -60,6 +60,18 @@ vim.keymap.set({ 'n', 't' }, '<leader>ag', function()
     gemini_term:toggle()
 end, { desc = 'Toggle Gemini' })
 
+-- Codex agent
+local codex_term = Terminal:new({
+    cmd = 'codex',
+    count = 5,
+    display_name = ' Codex ',
+    direction = 'float',
+})
+
+vim.keymap.set({ 'n', 't' }, '<leader>ax', function()
+    codex_term:toggle()
+end, { desc = 'Toggle Codex' })
+
 -- OpenCode agent
 local opencode_term = Terminal:new({
     cmd = 'opencode',
@@ -72,9 +84,21 @@ vim.keymap.set({ 'n', 't' }, '<leader>ao', function()
     opencode_term:toggle()
 end, { desc = 'Toggle OpenCode' })
 
+-- Claude agent, running Fable
+local claude_fable_term = Terminal:new({
+    cmd = 'claude --model=fable',
+    count = 6,
+    display_name = ' Claude (Fable) ',
+    direction = 'float',
+})
+
+vim.keymap.set({ 'n', 't' }, '<leader>af', function()
+    claude_fable_term:toggle()
+end, { desc = 'Toggle Claude (Fable)' })
+
 -- claudecode.nvim: MCP/WebSocket integration with the Claude Code CLI.
 -- Uses the native terminal provider so we don't depend on snacks.nvim.
--- Keys live under <leader>a but avoid ac/ag/ao (toggleterm agents above).
+-- Keys live under <leader>a but avoid ac/ag/ao/ax/af (toggleterm agents above).
 require('claudecode').setup({
     terminal = {
         provider = 'native',
@@ -82,7 +106,6 @@ require('claudecode').setup({
 })
 
 vim.keymap.set({ 'n', 't' }, '<leader>aC', '<Cmd>ClaudeCode<CR>', { desc = 'Toggle ClaudeCode' })
-vim.keymap.set('n', '<leader>af', '<Cmd>ClaudeCodeFocus<CR>', { desc = 'Focus ClaudeCode' })
 vim.keymap.set('n', '<leader>ar', '<Cmd>ClaudeCode --resume<CR>', { desc = 'Resume ClaudeCode' })
 vim.keymap.set(
     'n',
