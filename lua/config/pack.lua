@@ -7,6 +7,16 @@ vim.opt.rtp:prepend(vim.fn.expand('~/Work/Tools/nvim/spacetime.nvim'))
 vim.opt.rtp:prepend(vim.fn.expand('~/Work/Tools/nvim/neojj'))
 vim.opt.rtp:prepend(vim.fn.expand('~/Work/Tools/canon-languages/nvim'))
 
+-- Build hooks (must be registered before vim.pack.add)
+vim.api.nvim_create_autocmd('PackChanged', {
+    callback = function(ev)
+        local name, kind = ev.data.spec.name, ev.data.kind
+        if name == 'telescope-fzf-native.nvim' and (kind == 'install' or kind == 'update') then
+            vim.system({ 'make' }, { cwd = ev.data.path }):wait()
+        end
+    end,
+})
+
 -- All remote plugins
 local plugins = {
     'https://github.com/tomasr/molokai',
@@ -29,6 +39,7 @@ local plugins = {
     'https://github.com/nvim-telescope/telescope.nvim',
     'https://github.com/nvim-lua/plenary.nvim',
     'https://github.com/nvim-telescope/telescope-ui-select.nvim',
+    'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
     'https://github.com/elihunter173/dirbuf.nvim',
     'https://github.com/nvim-tree/nvim-tree.lua',
     'https://github.com/stevearc/aerial.nvim',

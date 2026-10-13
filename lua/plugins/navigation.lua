@@ -16,11 +16,20 @@ telescope.setup({
             return (current_entry[1]:lower() < existing_entry[1]:lower())
         end,
     },
+    extensions = {
+        fzf = {
+            fuzzy = true,
+            override_generic_sorter = true,
+            override_file_sorter = true,
+            case_mode = 'smart_case',
+        },
+    },
 })
 
 local builtin = require('telescope.builtin')
 
 pcall(telescope.load_extension, 'ui-select')
+pcall(telescope.load_extension, 'fzf')
 
 set_leader_mappings({
     { keys = 'gf', fn = builtin.find_files, desc = '[F]ile finder' },
