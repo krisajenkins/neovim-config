@@ -72,8 +72,8 @@ end, { desc = '[/] Fuzzily search in current buffer' })
 vim.keymap.set('n', '-', '<Plug>(dirbuf_up)', { desc = 'Open parent directory' })
 
 -- Nvim-tree
-require('nvim-tree').setup({})
-vim.keymap.set('n', '<Leader>gt', '<cmd>NvimTreeToggle<CR>', { desc = '[T]oggle nvim-tree' })
+-- require('nvim-tree').setup({})
+-- vim.keymap.set('n', '<Leader>gt', '<cmd>NvimTreeToggle<CR>', { desc = '[T]oggle nvim-tree' })
 
 -- Aerial
 require('aerial').setup({})
