@@ -18,3 +18,13 @@ set_leader_mappings({
 -- Spacetime
 local spacetime = require('spacetime')
 spacetime.setup({})
+
+-- gh_board
+local gh_board = require('gh-board')
+gh_board.setup({
+    owner = 'clockworklabs',
+    project = 40,
+    filter = {
+        priority = 'High',
+    },
+})
