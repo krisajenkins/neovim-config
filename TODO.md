@@ -21,21 +21,6 @@ brianhuster/live-preview.nvim is pure Lua (no Node), and previews Markdown,
 AsciiDoc, HTML and SVG, so it replaces both plugins and the `npm install`
 build hook in `pack.lua`.
 
-# [ ] Replace diffview.nvim with codediff.nvim
-
-diffview.nvim has been unmaintained since 2024-08 and is only here as
-neogit's diff integration. esmuellert/codediff.nvim is the active
-alternative.
-
-Blocked (checked 2026-11-23): the neogit checkout in
-`~/Work/ThirdParty/neogit` does not support codediff. It is a fork sitting at
-upstream's 2025-06-18 master, whose `integrations` are diffview, telescope,
-fzf_lua, mini_pick and snacks only. Upstream NeogitOrg/neogit has since added
-`lua/neogit/integrations/codediff.lua`. So the order is: bring the fork up to
-date with upstream first (it has a staged local change to
-`lua/neogit/lib/buffer.lua` to carry across), then swap the plugin here.
-Swapping without that would leave neogit's diff popup with nothing to open.
-
 # [ ] Replace nvim-dap-ui with nvim-dap-view
 
 igorlfs/nvim-dap-view is the lighter modern UI for nvim-dap and has no

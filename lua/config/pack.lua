@@ -63,7 +63,7 @@ local plugins = {
     'https://github.com/akinsho/toggleterm.nvim',
     'https://github.com/coder/claudecode.nvim',
     'https://github.com/lewis6991/gitsigns.nvim',
-    'https://github.com/sindrets/diffview.nvim',
+    'https://github.com/esmuellert/codediff.nvim',
     'https://github.com/mfussenegger/nvim-dap',
     'https://github.com/rcarriga/nvim-dap-ui',
     'https://github.com/nvim-neotest/nvim-nio',

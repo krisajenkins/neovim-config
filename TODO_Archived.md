@@ -5,6 +5,34 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change monykulo)*
+
+# [x] Replace diffview.nvim with codediff.nvim
+
+diffview.nvim has been unmaintained since 2024-08 and is only here as
+neogit's diff integration. esmuellert/codediff.nvim is the active
+alternative.
+
+Blocked (checked 2026-11-23): the neogit checkout in
+`~/Work/ThirdParty/neogit` does not support codediff. It is a fork sitting at
+upstream's 2025-06-18 master, whose `integrations` are diffview, telescope,
+fzf_lua, mini_pick and snacks only. Upstream NeogitOrg/neogit has since added
+`lua/neogit/integrations/codediff.lua`. So the order is: bring the fork up to
+date with upstream first (it has a staged local change to
+`lua/neogit/lib/buffer.lua` to carry across), then swap the plugin here.
+Swapping without that would leave neogit's diff popup with nothing to open.
+
+> Resolved (2026-11-23): unblocked by fast-forwarding the neogit checkout to
+> upstream master (323 commits, to 17929b7b of 2026-11-17) after discarding
+> its one staged local change; the fork had no commits of its own.
+> diffview.nvim is removed and esmuellert/codediff.nvim installed, with its
+> diff library downloaded via `:CodeDiff install`. Neogit auto-detects
+> codediff as its diff viewer, and `:CodeDiff HEAD~1 HEAD` opens the explorer
+> and both sides without error. The updated neogit master is local only; it
+> has not been pushed to the fork.
+
+---
+
 *Archived: 2026-11-23 (change kkzowpot)*
 
 # [x] Replace edit-code-block.nvim with otter.nvim
