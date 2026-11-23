@@ -21,15 +21,6 @@ notify) when absent. One hardcoded path
 (`/Users/krisjenkins/Work/ThirdParty/neogit`) should also use `~` expansion
 like its siblings.
 
-# [ ] Isolate the private vim._core.ui2 API usage
-
-`init.lua` calls `require('vim._core.ui2').enable({})` — a private, unstable
-Neovim module (the `_core` namespace carries no compatibility guarantee, and
-this is the experimental message-UI). It works on 0.12.5 today but is likely
-to break on upgrade. Wrap it in `pcall` with a `vim.notify` fallback so a
-future nightly/stable bump degrades gracefully instead of aborting init, and
-add a short comment noting it's experimental and where it came from.
-
 # [ ] Remove orphaned, unused and dead plugins and files
 
 - blink.cmp and friendly-snippets are still on disk and in

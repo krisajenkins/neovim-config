@@ -45,8 +45,23 @@ require('config.pack')
 -- Extra Config.
 ------------------------------------------------------------
 
+-- The redesigned messages/cmdline UI (:help ui2). 0.12 ships it as
+-- experimental and only reachable through a private module, so the path or
+-- the API may change in any release. Don't let that take the rest of init
+-- down with it: fall back to the classic UI and say so.
+local ui2_ok, ui2_err = pcall(function()
+    require('vim._core.ui2').enable({})
+end)
+if not ui2_ok then
+    vim.schedule(function()
+        vim.notify(
+            'ui2 could not be enabled; using the classic message UI.\n' .. ui2_err,
+            vim.log.levels.WARN
+        )
+    end)
+end
+
 -- Colorscheme
-require('vim._core.ui2').enable({})
 vim.cmd('colorscheme molokai')
 -- vim.cmd('colorscheme gruvbox')
 

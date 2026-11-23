@@ -5,6 +5,26 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change mmqonvxm)*
+
+# [x] Isolate the private vim._core.ui2 API usage
+
+`init.lua` calls `require('vim._core.ui2').enable({})` — a private, unstable
+Neovim module (the `_core` namespace carries no compatibility guarantee, and
+this is the experimental message-UI). It works on 0.12.5 today but is likely
+to break on upgrade. Wrap it in `pcall` with a `vim.notify` fallback so a
+future nightly/stable bump degrades gracefully instead of aborting init, and
+add a short comment noting it's experimental and where it came from.
+
+> Resolved (2026-11-23): the call is wrapped in `pcall`; on failure init
+> carries on with the classic message UI and a scheduled `vim.notify` warning
+> reports the error. A comment points at `:help ui2` and says why the guard is
+> there. Checked by simulating both a missing module and an `enable()` that
+> throws: the rest of init (colorscheme, plugins, keymaps) still loads and the
+> warning appears.
+
+---
+
 *Archived: 2026-11-23 (change uuuzvnso)*
 
 # [x] Bring CLAUDE.md and docs/plugin-review.md up to date
