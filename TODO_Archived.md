@@ -5,6 +5,22 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change opzuvsvu)*
+
+# [x] Replace dirbuf.nvim with oil.nvim
+
+dirbuf.nvim has had no commits since 2022-10. oil.nvim (stevearc, as with
+conform and aerial) is the same edit-a-directory-as-a-buffer model and takes
+the same `-` mapping. This also covers what nvim-tree was for.
+
+> Resolved (2026-11-23): dirbuf.nvim is removed and oil.nvim installed in its
+> place, with `-` mapped to `:Oil` and `show_hidden = true` to match dirbuf's
+> default. Checked: `-` from a file opens its directory and `-` again goes up,
+> `:edit` on a directory (as `<Leader>gp` does) opens in oil, hidden files are
+> listed, and renaming a file by editing the buffer and saving works.
+
+---
+
 *Archived: 2026-11-23 (change ppnsynrk)*
 
 # [x] Guard dev-plugin loading against missing directories

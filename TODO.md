@@ -14,12 +14,6 @@ table of `{ key, cmd, name }` and a loop, roughly 60 lines down to 15. While
 there, decide between the two Claude integrations: toggleterm on `<leader>ac`
 / `<C-,>` and claudecode.nvim on `<leader>aC`.
 
-# [ ] Replace dirbuf.nvim with oil.nvim
-
-dirbuf.nvim has had no commits since 2022-10. oil.nvim (stevearc, as with
-conform and aerial) is the same edit-a-directory-as-a-buffer model and takes
-the same `-` mapping. This also covers what nvim-tree was for.
-
 # [ ] Replace molokai with a maintained Lua colorscheme
 
 tomasr/molokai is vimscript, last touched 2022, and has no treesitter or LSP

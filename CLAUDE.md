@@ -37,7 +37,7 @@ Remote plugins are declared in `lua/config/pack.lua` (the `vim.pack.add` list), 
 2. **editing.lua**: Formatting (conform.nvim), surround, split/join (treesj), code-block editing
 3. **interface.lua**: mini.nvim modules (ai, icons, clue, bracketed, jump2d, trailspace, notify, align, test), trouble.nvim, native folding options
 4. **languages.lua**: Treesitter (highlighting, per-window folds, parser list), Allium, render-markdown, Toit
-5. **navigation.lua**: Telescope, dirbuf, aerial
+5. **navigation.lua**: Telescope, oil, aerial
 6. **terminals.lua**: toggleterm terminals for the shell and AI agents, plus claudecode.nvim
 7. **tools.lua**: Git (neogit, gitsigns), debugging (DAP), executor, checkmate, csvview
 8. **personal.lua**: Personal plugins under development (see below)
@@ -97,7 +97,7 @@ Native, no plugin. The global default is indent folds; windows showing a buffer 
 - **`<Leader>m`**: Write and `:make`
 - **`<Leader>v`**: Save everything and restart Neovim, restoring the session (for reloading a plugin under development)
 - **`<C-e>`**: Toggle the shell terminal; **`<C-,>`**: toggle Claude
-- **`-`**: Open the parent directory (dirbuf)
+- **`-`**: Open the parent directory (oil)
 
 Keymaps set from `ftplugin/` must be buffer-local (`buffer = true`).
 

@@ -68,8 +68,14 @@ vim.keymap.set('n', '<Leader>s', function()
     }))
 end, { desc = '[/] Fuzzily search in current buffer' })
 
--- Dirbuf
-vim.keymap.set('n', '-', '<Plug>(dirbuf_up)', { desc = 'Open parent directory' })
+-- Oil: edit a directory as a buffer. Also takes over from netrw whenever a
+-- directory is opened (e.g. <Leader>gp).
+require('oil').setup({
+    view_options = {
+        show_hidden = true,
+    },
+})
+vim.keymap.set('n', '-', '<Cmd>Oil<CR>', { desc = 'Open parent directory' })
 
 -- Aerial
 require('aerial').setup({})

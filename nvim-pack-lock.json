@@ -24,10 +24,6 @@
       "rev": "4516612fe98ff56ae0415a259ff6361a89419b0a",
       "src": "https://github.com/sindrets/diffview.nvim"
     },
-    "dirbuf.nvim": {
-      "rev": "ac7ad3c8e61630d15af1f6266441984f54f54fd2",
-      "src": "https://github.com/elihunter173/dirbuf.nvim"
-    },
     "edit-code-block.nvim": {
       "rev": "5e4e31012eafa113216cb5894f696682833f8e7f",
       "src": "https://github.com/dawsers/edit-code-block.nvim"
@@ -91,6 +87,10 @@
     "nvim-treesitter": {
       "rev": "c82bf96f0a773d85304feeb695e1e23b2207ac35",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+    },
+    "oil.nvim": {
+      "rev": "d3733d933833a0e59b813ecec99341527adf0c28",
+      "src": "https://github.com/stevearc/oil.nvim"
     },
     "pico-8.vim": {
       "rev": "34f8442d29ccf7f42fc500a78348eb38cec1f2ce",

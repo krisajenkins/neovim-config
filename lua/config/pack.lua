@@ -58,7 +58,7 @@ local plugins = {
     'https://github.com/nvim-lua/plenary.nvim',
     'https://github.com/nvim-telescope/telescope-ui-select.nvim',
     'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
-    'https://github.com/elihunter173/dirbuf.nvim',
+    'https://github.com/stevearc/oil.nvim',
     'https://github.com/stevearc/aerial.nvim',
     'https://github.com/akinsho/toggleterm.nvim',
     'https://github.com/coder/claudecode.nvim',
