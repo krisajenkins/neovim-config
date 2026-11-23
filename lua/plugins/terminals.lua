@@ -36,69 +36,38 @@ local Terminal = require('toggleterm.terminal').Terminal
 -- Terminal 1: Main shell
 vim.keymap.set({ 'n', 't' }, '<C-e>', '<Cmd>1ToggleTerm<CR>', { desc = 'Toggle Shell Terminal' })
 
--- Claude agent
-local claude_term = Terminal:new({
-    cmd = 'claude',
-    count = 2,
-    display_name = ' Claude ',
-    direction = 'float',
-})
+-- AI agents, each in its own floating terminal on <leader>a{key}. `count` is
+-- toggleterm's terminal number: it must be unique, and stay put so a running
+-- agent keeps its terminal across a config reload.
+local agents = {
+    { key = 'c', name = 'Claude', cmd = 'claude', count = 2 },
+    { key = 'g', name = 'Gemini', cmd = 'gemini', count = 3 },
+    { key = 'o', name = 'OpenCode', cmd = 'opencode', count = 4 },
+    { key = 'x', name = 'Codex', cmd = 'codex', count = 5 },
+    { key = 'f', name = 'Claude (Fable)', cmd = 'claude --model=fable', count = 6 },
+}
 
-vim.keymap.set({ 'n', 't' }, '<leader>ac', function()
-    claude_term:toggle()
-end, { desc = 'Toggle Claude' })
+local agent_terms = {}
+for _, agent in ipairs(agents) do
+    local term = Terminal:new({
+        cmd = agent.cmd,
+        count = agent.count,
+        display_name = ' ' .. agent.name .. ' ',
+        direction = 'float',
+    })
+    agent_terms[agent.name] = term
 
--- Gemini agent
-local gemini_term = Terminal:new({
-    cmd = 'gemini',
-    count = 3,
-    display_name = ' Gemini ',
-    direction = 'float',
-})
+    vim.keymap.set({ 'n', 't' }, '<leader>a' .. agent.key, function()
+        term:toggle()
+    end, { desc = 'Toggle ' .. agent.name })
+end
 
-vim.keymap.set({ 'n', 't' }, '<leader>ag', function()
-    gemini_term:toggle()
-end, { desc = 'Toggle Gemini' })
-
--- Codex agent
-local codex_term = Terminal:new({
-    cmd = 'codex',
-    count = 5,
-    display_name = ' Codex ',
-    direction = 'float',
-})
-
-vim.keymap.set({ 'n', 't' }, '<leader>ax', function()
-    codex_term:toggle()
-end, { desc = 'Toggle Codex' })
-
--- OpenCode agent
-local opencode_term = Terminal:new({
-    cmd = 'opencode',
-    count = 4,
-    display_name = ' OpenCode ',
-    direction = 'float',
-})
-
-vim.keymap.set({ 'n', 't' }, '<leader>ao', function()
-    opencode_term:toggle()
-end, { desc = 'Toggle OpenCode' })
-
--- Claude agent, running Fable
-local claude_fable_term = Terminal:new({
-    cmd = 'claude --model=fable',
-    count = 6,
-    display_name = ' Claude (Fable) ',
-    direction = 'float',
-})
-
-vim.keymap.set({ 'n', 't' }, '<leader>af', function()
-    claude_fable_term:toggle()
-end, { desc = 'Toggle Claude (Fable)' })
+-- The agent that gets the shortcuts at the bottom of this file.
+local preferred_term = agent_terms['Claude']
 
 -- claudecode.nvim: MCP/WebSocket integration with the Claude Code CLI.
 -- Uses the native terminal provider so we don't depend on snacks.nvim.
--- Keys live under <leader>a but avoid ac/ag/ao/ax/af (toggleterm agents above).
+-- Keys live under <leader>a but avoid the agent keys above (c, g, o, x, f).
 require('claudecode').setup({
     terminal = {
         provider = 'native',
@@ -135,7 +104,7 @@ vim.keymap.set('n', '<leader>ad', '<Cmd>ClaudeCodeDiffDeny<CR>', { desc = 'Deny 
 
 -- Even shorter keymap for my current preferred agent.
 vim.keymap.set({ 'n', 't' }, '<C-,>', function()
-    claude_term:toggle()
+    preferred_term:toggle()
 end, { desc = 'Toggle Claude' })
 
 -- Send visual selection to the current preferred agent.
@@ -143,8 +112,8 @@ vim.keymap.set('v', '<leader>t', function()
     require('toggleterm').send_lines_to_terminal(
         'visual_selection',
         true,
-        { args = claude_term.count }
+        { args = preferred_term.count }
     )
-    claude_term:open()
+    preferred_term:open()
     vim.cmd('startinsert')
 end, { desc = 'Send selection to Claude' })

@@ -5,6 +5,27 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change rxowtpsz)*
+
+# [x] Make terminals.lua table-driven
+
+`lua/plugins/terminals.lua` has five near-identical `Terminal:new` + keymap
+blocks (Claude, Gemini, Codex, OpenCode, Claude-Fable). Collapse them into one
+table of `{ key, cmd, name }` and a loop, roughly 60 lines down to 15. While
+there, decide between the two Claude integrations: toggleterm on `<leader>ac`
+/ `<C-,>` and claudecode.nvim on `<leader>aC`.
+
+> Resolved (2026-11-23): the five agent terminals are now one `agents` table
+> of `{ key, name, cmd, count }` and a loop; the file went from 150 lines to
+> 119. The `<C-,>` and send-selection shortcuts go through a single
+> `preferred_term`. Keymaps, descriptions, terminal numbers, display names and
+> commands are identical before and after (compared by recording what each key
+> toggles under the old and new file). The second half of this item, choosing
+> between toggleterm's Claude and claudecode.nvim, was not done and is now its
+> own TODO item.
+
+---
+
 *Archived: 2026-11-23 (change rqunmnly)*
 
 # [x] Replace markdown-preview.nvim and nvim-asciidoc-preview with live-preview.nvim

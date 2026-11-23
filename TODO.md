@@ -6,18 +6,18 @@ still defines an unused `purty` formatter entry, and
 purs-tidy, delete the dead `purty` conform entry, and update the LSP setting
 to match so LSP-driven formatting and conform agree.
 
-# [ ] Make terminals.lua table-driven
-
-`lua/plugins/terminals.lua` has five near-identical `Terminal:new` + keymap
-blocks (Claude, Gemini, Codex, OpenCode, Claude-Fable). Collapse them into one
-table of `{ key, cmd, name }` and a loop, roughly 60 lines down to 15. While
-there, decide between the two Claude integrations: toggleterm on `<leader>ac`
-/ `<C-,>` and claudecode.nvim on `<leader>aC`.
-
 # [ ] Replace nvim-dap-ui with nvim-dap-view
 
 igorlfs/nvim-dap-view is the lighter modern UI for nvim-dap and has no
 nvim-nio dependency, so it drops two plugins.
+
+# [ ] Choose between the two Claude integrations
+
+`lua/plugins/terminals.lua` has two ways to run Claude Code: a plain
+toggleterm terminal on `<leader>ac` / `<C-,>` (with `<leader>t` to send a
+selection), and claudecode.nvim on `<leader>aC` with its own resume, add-file,
+send and diff-accept keys. Decide which is primary and remove or demote the
+other.
 
 # [ ] Plugins to try
 
