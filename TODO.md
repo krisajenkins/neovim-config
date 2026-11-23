@@ -21,15 +21,6 @@ notify) when absent. One hardcoded path
 (`/Users/krisjenkins/Work/ThirdParty/neogit`) should also use `~` expansion
 like its siblings.
 
-# [ ] Delete the redundant rtp/package.path loop in pack.lua
-
-`lua/config/pack.lua` follows `vim.pack.add(plugins)` with a loop that
-re-prepends every plugin's directory to the runtimepath and splices its `lua/`
-dir into `package.path`. `vim.pack.add()` already does this. Verified
-2026-11-23 on a scratch copy of the config with the loop removed: startup had
-no errors and `:Telescope`, `:Neogit`, `:Gitsigns`, `:AerialToggle`, `:DB`,
-`:Dirbuf` and the molokai colorscheme were all present. Just delete it.
-
 # [ ] Isolate the private vim._core.ui2 API usage
 
 `init.lua` calls `require('vim._core.ui2').enable({})` — a private, unstable

@@ -5,6 +5,23 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change qzlzylxw)*
+
+# [x] Delete the redundant rtp/package.path loop in pack.lua
+
+`lua/config/pack.lua` follows `vim.pack.add(plugins)` with a loop that
+re-prepends every plugin's directory to the runtimepath and splices its `lua/`
+dir into `package.path`. `vim.pack.add()` already does this. Verified
+2026-11-23 on a scratch copy of the config with the loop removed: startup had
+no errors and `:Telescope`, `:Neogit`, `:Gitsigns`, `:AerialToggle`, `:DB`,
+`:Dirbuf` and the molokai colorscheme were all present. Just delete it.
+
+> Resolved (2026-11-23): deleted the loop. A snapshot of the runtimepath
+> entries, user commands and normal-mode keymaps taken before and after is
+> identical (404 lines each), and startup reports no errors.
+
+---
+
 *Archived: 2026-11-23 (change zrmmytrs)*
 
 # [x] Remove the redundant ftplugin commentstring lines

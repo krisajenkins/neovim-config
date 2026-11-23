@@ -71,23 +71,8 @@ local plugins = {
     'https://github.com/hat0uma/csvview.nvim',
 }
 
--- Install any missing plugins
+-- Install any missing plugins, and put them all on the runtimepath
 vim.pack.add(plugins)
-
--- Add all opt plugins to runtimepath and Lua search paths
-local opt_dir = vim.fn.stdpath('data') .. '/site/pack/core/opt'
-for _, url in ipairs(plugins) do
-    local name = url:match('.*/(.+)$')
-    local plugin_path = opt_dir .. '/' .. name
-    if vim.fn.isdirectory(plugin_path) == 1 then
-        vim.opt.rtp:prepend(plugin_path)
-        -- Add to Lua package.path so require() works
-        local lua_dir = plugin_path .. '/lua'
-        if vim.fn.isdirectory(lua_dir) == 1 then
-            package.path = lua_dir .. '/?.lua;' .. lua_dir .. '/?/init.lua;' .. package.path
-        end
-    end
-end
 
 -- Load all plugin configs
 require('plugins.completion')
