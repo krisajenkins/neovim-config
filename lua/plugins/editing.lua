@@ -19,9 +19,7 @@ conform.setup({
         mojo = { 'mojo_format' },
         kotlin = { 'ktfmt' },
         kdl = { 'kdlfmt' },
-        -- nixpkgs-fmt is archived upstream in favour of nixfmt. Prefer nixfmt,
-        -- falling back for environments that only provide the old one.
-        nix = { 'nixfmt', 'nixpkgs_fmt', stop_after_first = true },
+        nix = { 'nixfmt' },
         purescript = { 'purs-tidy' },
         python = { 'ruff_organize_imports', 'ruff_format' },
         rescript = { 'rescript-format' },
