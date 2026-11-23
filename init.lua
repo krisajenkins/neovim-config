@@ -61,7 +61,32 @@ if not ui2_ok then
     end)
 end
 
--- Colorscheme: Monokai Pro's "classic" filter, the original Monokai palette.
+-- Colorscheme: Monokai Pro's "classic" filter, the original Monokai palette,
+-- but on molokai's neutrals. Classic Monokai's background and greys are a warm
+-- olive-brown; molokai's are a cool near-black, which is the look wanted here.
+-- Only the neutrals are replaced: the accent colours are already the same.
+require('monokai-pro').setup({
+    filter = 'classic',
+    override_palette = function()
+        return {
+            dark2 = '#0d0e0f',
+            dark1 = '#141617',
+            background = '#1b1d1e', -- molokai Normal background
+            text = '#f8f8f2', -- molokai Normal foreground
+            accent1 = '#f92672',
+            accent2 = '#fd971f',
+            accent3 = '#e6db74',
+            accent4 = '#a6e22e',
+            accent5 = '#66d9ef',
+            accent6 = '#ae81ff',
+            dimmed1 = '#c0c1b5',
+            dimmed2 = '#919288',
+            dimmed3 = '#7e8e91', -- molokai Comment
+            dimmed4 = '#465457', -- molokai LineNr
+            dimmed5 = '#293739', -- molokai CursorLine
+        }
+    end,
+})
 vim.cmd('colorscheme monokai-pro-classic')
 
 -- Diagnostics are now handled by LSP plugin mappings
