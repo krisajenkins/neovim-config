@@ -51,7 +51,7 @@ Custom config scripts are auto-sourced from `plugin/`:
 5. **sort_metrobank_statement.lua**: `:SortMetrobankStatement`
 6. **vim-pipe.vim**: vendored copy of vim-pipe
 
-Other directories: `lsp/` (one file per language server), `ftplugin/` (per-filetype options and buffer-local keymaps), `ftdetect/` and `filetype.lua` (extra filetype detection), `lua/haskell.lua` (shared ghcid / cabal-test terminals).
+Other directories: `lsp/` (one file per language server), `ftplugin/` (per-filetype options and buffer-local keymaps), `filetype.lua` (filetype detection for extensions Neovim doesn't know, or that should map differently), `lua/haskell.lua` (shared ghcid / cabal-test terminals).
 
 ### Plugin Loading
 

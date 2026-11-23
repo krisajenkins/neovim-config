@@ -21,21 +21,6 @@ notify) when absent. One hardcoded path
 (`/Users/krisjenkins/Work/ThirdParty/neogit`) should also use `~` expansion
 like its siblings.
 
-# [ ] Remove orphaned, unused and dead plugins and files
-
-- blink.cmp and friendly-snippets are still on disk and in
-  `nvim-pack-lock.json` but no longer declared:
-  `:lua vim.pack.del({ 'blink.cmp', 'friendly-snippets' })`.
-- stylua-nvim is declared but unused (conform runs stylua; upstream dead since
-  2022). Remove from `pack.lua` and `vim.pack.del` it.
-- nvim-tree.lua is declared but its setup is commented out in
-  `lua/plugins/navigation.lua`. Remove both.
-- `lua/palette.lua` is required by nothing. Delete.
-- `ftplugin/telekasten.lua` maps a `:Telekasten` command that isn't installed.
-  Delete.
-- `ftdetect/arduino.lua`, `ftdetect/svelte.lua` and the `mojo` line in
-  `filetype.lua` duplicate built-in filetype detection. Delete.
-
 # [ ] Make terminals.lua table-driven
 
 `lua/plugins/terminals.lua` has five near-identical `Terminal:new` + keymap

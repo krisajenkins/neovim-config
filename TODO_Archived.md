@@ -5,6 +5,32 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change rvopyvxt)*
+
+# [x] Remove orphaned, unused and dead plugins and files
+
+- blink.cmp and friendly-snippets are still on disk and in
+  `nvim-pack-lock.json` but no longer declared:
+  `:lua vim.pack.del({ 'blink.cmp', 'friendly-snippets' })`.
+- stylua-nvim is declared but unused (conform runs stylua; upstream dead since
+  2022). Remove from `pack.lua` and `vim.pack.del` it.
+- nvim-tree.lua is declared but its setup is commented out in
+  `lua/plugins/navigation.lua`. Remove both.
+- `lua/palette.lua` is required by nothing. Delete.
+- `ftplugin/telekasten.lua` maps a `:Telekasten` command that isn't installed.
+  Delete.
+- `ftdetect/arduino.lua`, `ftdetect/svelte.lua` and the `mojo` line in
+  `filetype.lua` duplicate built-in filetype detection. Delete.
+
+> Resolved (2026-11-23): all six bullets done. blink.cmp, friendly-snippets,
+> stylua-nvim and nvim-tree.lua are removed with `vim.pack.del`, leaving 35
+> plugins declared, installed and locked, none inactive. `lua/palette.lua`,
+> `ftplugin/telekasten.lua` and the whole `ftdetect/` directory are deleted,
+> along with the `mojo` line in `filetype.lua`; `.ino`, `.svelte` and `.mojo`
+> are still detected by the runtime.
+
+---
+
 *Archived: 2026-11-23 (change mmqonvxm)*
 
 # [x] Isolate the private vim._core.ui2 API usage
