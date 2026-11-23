@@ -45,14 +45,6 @@ add a short comment noting it's experimental and where it came from.
 - `ftdetect/arduino.lua`, `ftdetect/svelte.lua` and the `mojo` line in
   `filetype.lua` duplicate built-in filetype detection. Delete.
 
-# [ ] Drop conform formatter overrides that duplicate built-ins
-
-Most of the `formatters = {}` block in `lua/plugins/editing.lua` re-declares
-formatters conform already ships: mdformat, jq, erlfmt, gleam, yamlfmt, plus
-`purs-tidy`, `nixpkgs_fmt`, `zigfmt` and `mojo_format` under their built-in
-names. Point `formatters_by_ft` at the built-in names and delete the
-overrides. Only `dhall` has no built-in and needs to stay.
-
 # [ ] Bring CLAUDE.md and docs/plugin-review.md up to date
 
 `CLAUDE.md` still describes blink.cmp (completion is native 0.12 now),

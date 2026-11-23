@@ -5,6 +5,28 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change mqnxznlr)*
+
+# [x] Drop conform formatter overrides that duplicate built-ins
+
+Most of the `formatters = {}` block in `lua/plugins/editing.lua` re-declares
+formatters conform already ships: mdformat, jq, erlfmt, gleam, yamlfmt, plus
+`purs-tidy`, `nixpkgs_fmt`, `zigfmt` and `mojo_format` under their built-in
+names. Point `formatters_by_ft` at the built-in names and delete the
+overrides. Only `dhall` has no built-in and needs to stay.
+
+> Resolved (2026-11-23): deleted the mdformat, erlfmt, gleam, yamlfmt,
+> purs_tidy, mojofmt and zig overrides, with `formatters_by_ft` now naming the
+> built-ins `purs-tidy`, `mojo_format` and `zigfmt`. The `jq` override stays:
+> it turned out not to be a duplicate, since the built-in indents by
+> 'shiftwidth' (4) where ours keeps jq's 2 spaces. `dhall` stays, and `purty`
+> is left for the PureScript item. Markdown, JSON and YAML format byte-for-
+> byte the same before and after; the erlang, gleam, mojo, zig and purescript
+> formatters weren't installed here, so those were compared by reading the
+> built-in definitions.
+
+---
+
 *Archived: 2026-11-23 (change xpkvzpmx)*
 
 # [x] Fix the treesitter parser list

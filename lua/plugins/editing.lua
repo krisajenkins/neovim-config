@@ -16,13 +16,13 @@ conform.setup({
         json = { 'jq' },
         lua = { 'stylua' },
         markdown = { 'mdformat' },
-        mojo = { 'mojofmt' },
+        mojo = { 'mojo_format' },
         kotlin = { 'ktfmt' },
         kdl = { 'kdlfmt' },
         -- nixpkgs-fmt is archived upstream in favour of nixfmt. Prefer nixfmt,
         -- falling back for environments that only provide the old one.
         nix = { 'nixfmt', 'nixpkgs_fmt', stop_after_first = true },
-        purescript = { 'purs_tidy' },
+        purescript = { 'purs-tidy' },
         python = { 'ruff_organize_imports', 'ruff_format' },
         rescript = { 'rescript-format' },
         rust = { 'rustfmt' },
@@ -30,48 +30,23 @@ conform.setup({
         typescriptreact = { 'prettier' },
         toml = { 'taplo' },
         yaml = { 'yamlfmt' },
-        zig = { 'zig' },
+        zig = { 'zigfmt' },
     },
+    -- Only formatters conform doesn't ship, or ships with different behaviour.
     formatters = {
         purty = {
             command = 'purty',
             args = { '-' },
         },
-        purs_tidy = {
-            command = 'purs-tidy',
-            args = { 'format' },
-        },
-        mdformat = {
-            command = 'mdformat',
-            args = { '-' },
-        },
+        -- Not a duplicate of the built-in, which passes --indent 'shiftwidth'
+        -- (4 here); this keeps jq's own 2-space default.
         jq = {
             command = 'jq',
             args = { '.' },
         },
-        erlfmt = {
-            command = 'erlfmt',
-            args = { '-' },
-        },
-        gleam = {
-            command = 'gleam',
-            args = { 'format', '--stdin' },
-        },
-        yamlfmt = {
-            command = 'yamlfmt',
-            args = { '-' },
-        },
         dhall = {
             command = 'dhall',
             args = { 'format' },
-        },
-        mojofmt = {
-            command = 'mojo',
-            args = { 'format', '-' },
-        },
-        zig = {
-            command = 'zig',
-            args = { 'fmt', '--stdin' },
         },
     },
 })
