@@ -26,12 +26,6 @@ build hook in `pack.lua`.
 igorlfs/nvim-dap-view is the lighter modern UI for nvim-dap and has no
 nvim-nio dependency, so it drops two plugins.
 
-# [ ] Point mini.nvim at its new home
-
-The repo moved from `echasnovski/mini.nvim` to `nvim-mini/mini.nvim`; the URL
-in `pack.lua` only works by redirect. Changing `src` may need a
-`vim.pack.del` and re-add.
-
 # [ ] Plugins to try
 
 - julienvincent/hunk.nvim: diff editor for `jj split` / `jj squash -i` inside

@@ -46,7 +46,7 @@ local plugins = {
     'https://github.com/tpope/vim-abolish',
     'https://github.com/Wansmer/treesj',
     'https://github.com/jmbuhr/otter.nvim',
-    'https://github.com/echasnovski/mini.nvim',
+    'https://github.com/nvim-mini/mini.nvim',
     'https://github.com/folke/trouble.nvim',
     'https://github.com/nvim-treesitter/nvim-treesitter',
     'https://github.com/juxt/nvim-allium',

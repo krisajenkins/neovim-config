@@ -5,6 +5,23 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change moksqpwt)*
+
+# [x] Point mini.nvim at its new home
+
+The repo moved from `echasnovski/mini.nvim` to `nvim-mini/mini.nvim`; the URL
+in `pack.lua` only works by redirect. Changing `src` may need a
+`vim.pack.del` and re-add.
+
+> Resolved (2026-11-23): `pack.lua` and `nvim-pack-lock.json` now name `nvim-
+> mini/mini.nvim`. Changing the URL in `pack.lua` alone was not enough:
+> vim.pack accepted it but left the lock file and the checkout's git remote on
+> the old URL. So the lock entry's `src` was edited by hand and the plugin
+> reinstalled from the lock file, which keeps it at the same revision
+> (3923662b) with the new remote.
+
+---
+
 *Archived: 2026-11-23 (change monykulo)*
 
 # [x] Replace diffview.nvim with codediff.nvim
