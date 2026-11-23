@@ -49,7 +49,6 @@ local plugins = {
     'https://github.com/stevearc/oil.nvim',
     'https://github.com/stevearc/aerial.nvim',
     'https://github.com/akinsho/toggleterm.nvim',
-    'https://github.com/coder/claudecode.nvim',
     'https://github.com/lewis6991/gitsigns.nvim',
     'https://github.com/esmuellert/codediff.nvim',
     'https://github.com/mfussenegger/nvim-dap',

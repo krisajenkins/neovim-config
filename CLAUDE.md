@@ -38,7 +38,7 @@ Remote plugins are declared in `lua/config/pack.lua` (the `vim.pack.add` list), 
 3. **interface.lua**: mini.nvim modules (ai, icons, clue, bracketed, jump2d, trailspace, notify, align, test), trouble.nvim, native folding options
 4. **languages.lua**: Treesitter (highlighting, per-window folds, parser list), Allium, render-markdown, otter (LSP in embedded code blocks), Toit
 5. **navigation.lua**: Telescope, oil, aerial
-6. **terminals.lua**: toggleterm terminals for the shell and AI agents, plus claudecode.nvim
+6. **terminals.lua**: toggleterm terminals for the shell and AI agents
 7. **tools.lua**: Git (neogit, gitsigns), debugging (DAP), executor, checkmate, csvview, obsidian.nvim (the `~/Work/Notes` vault)
 8. **personal.lua**: Personal plugins under development (see below)
 
@@ -87,7 +87,7 @@ Native, no plugin. The global default is indent folds; windows showing a buffer 
 - **Escape**: `jk` in insert and terminal mode
 - **`<Leader>g…`**: Telescope pickers and other "go to" tools (`gs` Neogit, `ge` diagnostics, `gm`/`gn` aerial)
 - **`<Leader>d…`**: Development: DAP (`db`, `dc`, `do`, …), LSP pickers (`dd`, `ds`), and filetype-local tools (`dt`, `dg`)
-- **`<Leader>a…`**: AI agent terminals and claudecode.nvim
+- **`<Leader>a…`**: AI agent terminals
 - **`<Leader>j…`**: NeoJJ (`js` status, `jl` log, `ja` annotate)
 - **`<Leader>x…`**: executor.nvim
 - **`<Leader>o…`**: obsidian.nvim (`oo` open note, `os` search, `on` new, `ob` backlinks)

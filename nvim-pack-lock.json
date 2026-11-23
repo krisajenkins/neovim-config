@@ -8,10 +8,6 @@
       "rev": "fc8edd6ecf8e4095ef878780e4bed83cc5c56c14",
       "src": "https://github.com/bngarren/checkmate.nvim"
     },
-    "claudecode.nvim": {
-      "rev": "7c7d47e75d1c8597a676ca20b36a8b85a776ac61",
-      "src": "https://github.com/coder/claudecode.nvim"
-    },
     "codediff.nvim": {
       "rev": "eee54e78e6f152a6eb03b090e95f7576c96a5ad9",
       "src": "https://github.com/esmuellert/codediff.nvim"

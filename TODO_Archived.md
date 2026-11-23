@@ -5,6 +5,23 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change zppmrtky)*
+
+# [x] Choose between the two Claude integrations
+
+`lua/plugins/terminals.lua` has two ways to run Claude Code: a plain
+toggleterm terminal on `<leader>ac` / `<C-,>` (with `<leader>t` to send a
+selection), and claudecode.nvim on `<leader>aC` with its own resume, add-file,
+send and diff-accept keys. Decide which is primary and remove or demote the
+other.
+
+> Resolved (2026-11-23): decided in favour of the plain toggleterm terminal.
+> claudecode.nvim is removed (32 plugins), along with its setup call and its
+> eight `<leader>a` keymaps (`aC`, `ar`, `ab`, `as`, `am`, `aa`, `ad`). The
+> agent terminals, `<C-,>` and `<leader>t` are untouched.
+
+---
+
 *Archived: 2026-11-23 (change kmxqsknw)*
 
 # [x] Add obsidian.nvim for the notes vault

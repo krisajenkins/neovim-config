@@ -11,14 +11,6 @@ to match so LSP-driven formatting and conform agree.
 igorlfs/nvim-dap-view is the lighter modern UI for nvim-dap and has no
 nvim-nio dependency, so it drops two plugins.
 
-# [ ] Choose between the two Claude integrations
-
-`lua/plugins/terminals.lua` has two ways to run Claude Code: a plain
-toggleterm terminal on `<leader>ac` / `<C-,>` (with `<leader>t` to send a
-selection), and claudecode.nvim on `<leader>aC` with its own resume, add-file,
-send and diff-accept keys. Decide which is primary and remove or demote the
-other.
-
 # [ ] Plugins to try
 
 - julienvincent/hunk.nvim: diff editor for `jj split` / `jj squash -i` inside
