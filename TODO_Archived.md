@@ -5,6 +5,30 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change nonsrkrm)*
+
+# [x] Replace molokai with a maintained Lua colorscheme
+
+tomasr/molokai is vimscript, last touched 2022, and has no treesitter or LSP
+highlight groups, which is why `apply_highlights()` in `init.lua` exists.
+Candidate: loctvl842/monokai-pro.nvim. Should let most of
+`apply_highlights()` go.
+
+> Resolved (2026-11-23): molokai is removed and loctvl842/monokai-pro.nvim
+> installed, loaded as `monokai-pro-classic` (the original Monokai palette,
+> the closest filter to molokai). `apply_highlights()` is down to one line:
+> `Comment` linked to `String`, a deliberate preference rather than a patch.
+> The other seven overrides are gone: the theme defines `IncSearch`, the
+> markdown heading groups and the markdown strong/italic groups itself,
+> `@org.keyword.todo` had no org parser behind it, and `htmlComment` already
+> links to `Comment` by default. Visible differences from molokai: the
+> background is #272822 rather than #1b1d1e, markdown h1 and h2 are both
+> yellow where they were orange and green, bold and italic markdown are no
+> longer pink, and the theme sets the terminal palette, so embedded terminals
+> pick up Monokai colours.
+
+---
+
 *Archived: 2026-11-23 (change opzuvsvu)*
 
 # [x] Replace dirbuf.nvim with oil.nvim

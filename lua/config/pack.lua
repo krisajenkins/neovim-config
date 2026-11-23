@@ -40,7 +40,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
 
 -- All remote plugins
 local plugins = {
-    'https://github.com/tomasr/molokai',
+    'https://github.com/loctvl842/monokai-pro.nvim',
     'https://github.com/stevearc/conform.nvim',
     'https://github.com/kylechui/nvim-surround',
     'https://github.com/tpope/vim-abolish',

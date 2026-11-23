@@ -14,13 +14,6 @@ table of `{ key, cmd, name }` and a loop, roughly 60 lines down to 15. While
 there, decide between the two Claude integrations: toggleterm on `<leader>ac`
 / `<C-,>` and claudecode.nvim on `<leader>aC`.
 
-# [ ] Replace molokai with a maintained Lua colorscheme
-
-tomasr/molokai is vimscript, last touched 2022, and has no treesitter or LSP
-highlight groups, which is why `apply_highlights()` in `init.lua` exists.
-Candidate: loctvl842/monokai-pro.nvim. Should let most of
-`apply_highlights()` go.
-
 # [ ] Replace markdown-preview.nvim and nvim-asciidoc-preview with live-preview.nvim
 
 markdown-preview.nvim has been unmaintained since 2024-07.
