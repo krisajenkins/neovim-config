@@ -37,8 +37,6 @@ other.
   Zellij panes.
 - mfussenegger/nvim-lint: linter counterpart to conform (statix, shellcheck,
   actionlint).
-- obsidian-nvim/obsidian.nvim: vault notes in Neovim, if the Telekasten
-  leftover means that's still wanted.
 
 # [ ] Consider lazy-loading the slow plugin configs
 

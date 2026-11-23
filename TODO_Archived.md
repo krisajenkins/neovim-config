@@ -5,6 +5,30 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change kmxqsknw)*
+
+# [x] Add obsidian.nvim for the notes vault
+
+From the "Plugins to try" list:
+
+- obsidian-nvim/obsidian.nvim: vault notes in Neovim, if the Telekasten
+  leftover means that's still wanted.
+
+> Resolved (2026-11-23): obsidian-nvim/obsidian.nvim is installed (33 plugins)
+> and set up in `lua/plugins/tools.lua` for the `~/Work/Notes` vault only, and
+> only if that directory exists. It is configured not to touch notes or the
+> display: frontmatter management off, the concealing UI off (render-
+> markdown's toggle covers it), the footer off, and new notes named after
+> their title as the vault already does. Keys: `<Leader>oo` open note,
+> `<Leader>os` search, `<Leader>on` new note, `<Leader>ob` backlinks; inside a
+> vault note the plugin also maps `<CR>` to follow a link or toggle a
+> checkbox. Checked against a scratch vault: a note is recognised, saving an
+> edited note adds no frontmatter, and a new note is created under its title.
+> The other two vaults Obsidian knows about (a client vault and an iCloud one)
+> were deliberately left out of the config.
+
+---
+
 *Archived: 2026-11-23 (change wlykqxzr)*
 
 # [x] Replace treesj and nvim-surround with mini.splitjoin and mini.surround

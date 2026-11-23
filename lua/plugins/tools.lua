@@ -83,3 +83,45 @@ require('csvview').setup({
         textobject_field_outer = { 'af', mode = { 'o', 'x' } },
     },
 })
+
+-- Obsidian: work with the notes vault from Neovim (links, backlinks, search,
+-- new notes). Only set up where the vault exists.
+local obsidian_vault = vim.fn.expand('~/Work/Notes')
+if vim.fn.isdirectory(obsidian_vault) == 1 then
+    require('obsidian').setup({
+        legacy_commands = false,
+        workspaces = {
+            { name = 'notes', path = obsidian_vault },
+        },
+        -- Name new notes after their title, as the vault already does
+        -- ("Some Title.md"), rather than the default timestamp id.
+        note_id_func = function(title)
+            title = title and vim.trim(title) or ''
+            if title == '' then
+                return require('obsidian.builtin').zettel_id()
+            end
+            return (title:gsub('[/\\:]', '-'))
+        end,
+        -- Leave notes as written: don't add or rewrite frontmatter on save.
+        frontmatter = { enabled = false },
+        -- The concealing UI needs 'conceallevel' 1-2 (it's 0 here), and
+        -- render-markdown's <Leader>rm toggle already covers it.
+        ui = { enable = false },
+        footer = { enabled = false },
+    })
+
+    vim.keymap.set(
+        'n',
+        '<Leader>oo',
+        '<Cmd>Obsidian quick_switch<CR>',
+        { desc = '[O]bsidian [O]pen note' }
+    )
+    vim.keymap.set('n', '<Leader>os', '<Cmd>Obsidian search<CR>', { desc = '[O]bsidian [S]earch' })
+    vim.keymap.set('n', '<Leader>on', '<Cmd>Obsidian new<CR>', { desc = '[O]bsidian [N]ew note' })
+    vim.keymap.set(
+        'n',
+        '<Leader>ob',
+        '<Cmd>Obsidian backlinks<CR>',
+        { desc = '[O]bsidian [B]acklinks' }
+    )
+end

@@ -39,7 +39,7 @@ Remote plugins are declared in `lua/config/pack.lua` (the `vim.pack.add` list), 
 4. **languages.lua**: Treesitter (highlighting, per-window folds, parser list), Allium, render-markdown, otter (LSP in embedded code blocks), Toit
 5. **navigation.lua**: Telescope, oil, aerial
 6. **terminals.lua**: toggleterm terminals for the shell and AI agents, plus claudecode.nvim
-7. **tools.lua**: Git (neogit, gitsigns), debugging (DAP), executor, checkmate, csvview
+7. **tools.lua**: Git (neogit, gitsigns), debugging (DAP), executor, checkmate, csvview, obsidian.nvim (the `~/Work/Notes` vault)
 8. **personal.lua**: Personal plugins under development (see below)
 
 Custom config scripts are auto-sourced from `plugin/`:
@@ -90,6 +90,7 @@ Native, no plugin. The global default is indent folds; windows showing a buffer 
 - **`<Leader>a…`**: AI agent terminals and claudecode.nvim
 - **`<Leader>j…`**: NeoJJ (`js` status, `jl` log, `ja` annotate)
 - **`<Leader>x…`**: executor.nvim
+- **`<Leader>o…`**: obsidian.nvim (`oo` open note, `os` search, `on` new, `ob` backlinks)
 - **`<Leader>W…`**: LSP workspace folders
 - **`<Leader>w`**: Jump to character (mini.jump2d)
 - **`<Leader>s`**: Fuzzy search in the current buffer
