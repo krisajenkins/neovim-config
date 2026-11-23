@@ -1,7 +1,35 @@
+-- Fold the current window by treesitter, if its buffer has a running parser
+-- and the language ships a folds query. Otherwise leave the global default
+-- (indent folds, see lua/plugins/interface.lua) alone.
+local function use_treesitter_folds(buf)
+    if vim.api.nvim_get_current_buf() ~= buf then
+        return
+    end
+    local highlighter = vim.treesitter.highlighter.active[buf]
+    if not highlighter then
+        return
+    end
+    if not vim.treesitter.query.get(highlighter.tree:lang(), 'folds') then
+        return
+    end
+    vim.wo[0][0].foldmethod = 'expr'
+    vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+end
+
 -- Enable treesitter highlighting for any buffer that has a parser available
 vim.api.nvim_create_autocmd('FileType', {
     callback = function(ev)
-        pcall(vim.treesitter.start, ev.buf)
+        if pcall(vim.treesitter.start, ev.buf) then
+            use_treesitter_folds(ev.buf)
+        end
+    end,
+})
+
+-- Fold options are per window, so a buffer that was loaded in the background
+-- (or is shown in a second window) needs them set when it's displayed.
+vim.api.nvim_create_autocmd('BufWinEnter', {
+    callback = function(ev)
+        use_treesitter_folds(ev.buf)
     end,
 })
 

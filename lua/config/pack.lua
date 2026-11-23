@@ -38,8 +38,6 @@ local plugins = {
     'https://github.com/dawsers/edit-code-block.nvim',
     'https://github.com/echasnovski/mini.nvim',
     'https://github.com/folke/trouble.nvim',
-    'https://github.com/kevinhwang91/nvim-ufo',
-    'https://github.com/kevinhwang91/promise-async',
     'https://github.com/nvim-treesitter/nvim-treesitter',
     'https://github.com/juxt/nvim-allium',
     'https://github.com/purescript-contrib/purescript-vim',

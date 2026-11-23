@@ -82,12 +82,6 @@ dirbuf.nvim has had no commits since 2022-10. oil.nvim (stevearc, as with
 conform and aerial) is the same edit-a-directory-as-a-buffer model and takes
 the same `-` mapping. This also covers what nvim-tree was for.
 
-# [ ] Replace nvim-ufo with native folding
-
-Core now does what ufo is configured for here:
-`foldmethod=expr`, `foldexpr=v:lua.vim.treesitter.foldexpr()` (or
-`vim.lsp.foldexpr()`), `foldtext=''`. Drops nvim-ufo and promise-async.
-
 # [ ] Replace molokai with a maintained Lua colorscheme
 
 tomasr/molokai is vimscript, last touched 2022, and has no treesitter or LSP

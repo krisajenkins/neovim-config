@@ -5,6 +5,22 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change tooqnkuo)*
+
+# [x] Replace nvim-ufo with native folding
+
+Core now does what ufo is configured for here:
+`foldmethod=expr`, `foldexpr=v:lua.vim.treesitter.foldexpr()` (or
+`vim.lsp.foldexpr()`), `foldtext=''`. Drops nvim-ufo and promise-async.
+
+> Resolved (2026-11-23): removed nvim-ufo and promise-async (`vim.pack.del`,
+> so the lockfile shrinks too). The global default is now `foldmethod=indent`
+> with `foldtext=''`; `lua/plugins/languages.lua` switches a window to
+> `vim.treesitter.foldexpr()` when its buffer has a running parser and a folds
+> query. `ftplugin/purescript.lua` still wins with its own indent folding.
+
+---
+
 *Archived: 2026-11-23 (change qzpzoxrm)*
 
 # [x] Move off archived external tools

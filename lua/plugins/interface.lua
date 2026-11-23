@@ -81,13 +81,10 @@ vim.keymap.set(
     { desc = 'Diagnostics (Trouble)' }
 )
 
--- Folding
-local ufo = require('ufo')
-ufo.setup({
-    provider_selector = function()
-        return { 'treesitter', 'indent' }
-    end,
-})
+-- Folding. Treesitter folds where the language has them (switched on per
+-- window in lua/plugins/languages.lua), indent folds everywhere else.
+vim.opt.foldmethod = 'indent'
+vim.opt.foldtext = ''
 vim.opt.foldcolumn = '0'
 vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99
