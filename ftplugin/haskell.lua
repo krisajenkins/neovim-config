@@ -1,5 +1,4 @@
 vim.opt_local.makeprg = 'cabal build'
-vim.opt_local.commentstring = '-- %s'
 
 local hs = require('haskell')
 

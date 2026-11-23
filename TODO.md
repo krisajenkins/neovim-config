@@ -1,17 +1,3 @@
-# [ ] Remove the redundant ftplugin commentstring lines
-
-The `commentstring` lines in `ftplugin/{kdl,nix,rescript,sql,toml,lua,haskell}.lua`
-duplicate what the runtime ftplugins already set. That includes the
-`vim.bo.commentstring = '--\\ %s'` in `ftplugin/lua.lua`: it looks like it
-should insert a stray backslash, but the runtime's `ftplugin/lua.vim` runs
-afterwards and overrides it, so the buffer ends up with `-- %s` (checked
-2026-11-23). Delete them. The dhall, ledger and toit ones are needed (no
-runtime ftplugin sets them), but they use `set` rather than `setlocal`, which
-leaks into the global default; switch those to `vim.bo.commentstring = …`.
-Also in `ftplugin/lua.lua`: `require('mini.test').setup()` runs on every Lua
-buffer; move the setup call into `lua/plugins/` so it runs once, keeping only
-the keymap in the ftplugin.
-
 # [ ] Reconcile the PureScript formatter: purty vs purs-tidy
 
 `lua/plugins/editing.lua` maps `purescript = { 'purs_tidy' }` in conform, yet

@@ -65,6 +65,7 @@ require('mini.notify').setup({
     },
 })
 require('mini.align').setup()
+require('mini.test').setup()
 
 -- Trouble (error list)
 require('trouble').setup({
