@@ -34,9 +34,9 @@ Open work is in `TODO.md`, one `# [ ] Title` heading per item (checkmate.nvim fo
 Remote plugins are declared in `lua/config/pack.lua` (the `vim.pack.add` list), which then `require`s the per-category config modules below. Plugin configs are organized by type under `lua/plugins/`:
 
 1. **completion.lua**: Native 0.12 autocomplete and LSP completion (no completion plugin)
-2. **editing.lua**: Formatting (conform.nvim), surround, split/join (treesj), code-block editing
+2. **editing.lua**: Formatting (conform.nvim), surround, split/join (treesj)
 3. **interface.lua**: mini.nvim modules (ai, icons, clue, bracketed, jump2d, trailspace, notify, align, test), trouble.nvim, native folding options
-4. **languages.lua**: Treesitter (highlighting, per-window folds, parser list), Allium, render-markdown, Toit
+4. **languages.lua**: Treesitter (highlighting, per-window folds, parser list), Allium, render-markdown, otter (LSP in embedded code blocks), Toit
 5. **navigation.lua**: Telescope, oil, aerial
 6. **terminals.lua**: toggleterm terminals for the shell and AI agents, plus claudecode.nvim
 7. **tools.lua**: Git (neogit, gitsigns), debugging (DAP), executor, checkmate, csvview

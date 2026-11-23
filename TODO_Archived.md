@@ -5,6 +5,26 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change kkzowpot)*
+
+# [x] Replace edit-code-block.nvim with otter.nvim
+
+edit-code-block.nvim is stale (2023, 30 stars). jmbuhr/otter.nvim gives LSP
+features inside embedded code blocks in place, rather than editing in a split.
+
+> Resolved (2026-11-23): edit-code-block.nvim is removed and jmbuhr/otter.nvim
+> installed. Otter needs no setup call; it is activated per buffer with
+> `:OtterActivate`, mapped to `<Leader>ro`. Activation is on demand rather
+> than automatic because it starts a language server for each embedded
+> language. Checked in a markdown file with a Lua block: otter detects the
+> language, lua_ls attaches to the hidden otter buffer, and hover from inside
+> the block returns lua_ls's answer. Diagnostics for an undefined global in
+> the block did not appear in a headless test, so that part is unconfirmed.
+> Note this is a change of model, not a like-for-like swap: `:EditCodeBlock`
+> (open the block in a split) is gone.
+
+---
+
 *Archived: 2026-11-23 (change nonsrkrm)*
 
 # [x] Replace molokai with a maintained Lua colorscheme

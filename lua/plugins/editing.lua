@@ -56,6 +56,3 @@ require('nvim-surround').setup({})
 
 -- Split/join
 require('treesj').setup({})
-
--- Edit code blocks
-require('ecb').setup({})

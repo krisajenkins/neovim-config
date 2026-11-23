@@ -115,6 +115,17 @@ vim.keymap.set('n', '<Leader>rm', function()
     end
 end, { desc = '[R]ender [M]arkdown toggle' })
 
+-- Otter: LSP features (hover, go-to-definition, completion, diagnostics)
+-- inside the code blocks of the current buffer. On demand rather than
+-- automatic, since activating starts a language server for every language
+-- the document embeds.
+vim.keymap.set(
+    'n',
+    '<Leader>ro',
+    '<Cmd>OtterActivate<CR>',
+    { desc = '[R]un [O]tter (LSP in code blocks)' }
+)
+
 -- Toit IDE tools
 vim.api.nvim_create_autocmd('FileType', {
     pattern = 'toit',

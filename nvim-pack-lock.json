@@ -24,10 +24,6 @@
       "rev": "4516612fe98ff56ae0415a259ff6361a89419b0a",
       "src": "https://github.com/sindrets/diffview.nvim"
     },
-    "edit-code-block.nvim": {
-      "rev": "5e4e31012eafa113216cb5894f696682833f8e7f",
-      "src": "https://github.com/dawsers/edit-code-block.nvim"
-    },
     "executor.nvim": {
       "rev": "56dfbe6f7fbf4a6ba7e5934df2d95810e0235f64",
       "src": "https://github.com/google/executor.nvim"
@@ -91,6 +87,10 @@
     "oil.nvim": {
       "rev": "d3733d933833a0e59b813ecec99341527adf0c28",
       "src": "https://github.com/stevearc/oil.nvim"
+    },
+    "otter.nvim": {
+      "rev": "6f05811621460eca983bf2cd877e63c59a40720e",
+      "src": "https://github.com/jmbuhr/otter.nvim"
     },
     "pico-8.vim": {
       "rev": "34f8442d29ccf7f42fc500a78348eb38cec1f2ce",

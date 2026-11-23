@@ -33,11 +33,6 @@ it before switching.
 igorlfs/nvim-dap-view is the lighter modern UI for nvim-dap and has no
 nvim-nio dependency, so it drops two plugins.
 
-# [ ] Replace edit-code-block.nvim with otter.nvim
-
-edit-code-block.nvim is stale (2023, 30 stars). jmbuhr/otter.nvim gives LSP
-features inside embedded code blocks in place, rather than editing in a split.
-
 # [ ] Point mini.nvim at its new home
 
 The repo moved from `echasnovski/mini.nvim` to `nvim-mini/mini.nvim`; the URL
