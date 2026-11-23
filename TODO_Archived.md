@@ -5,6 +5,75 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change nqwurspx)*
+
+# [x] Fix the dead `<Leader>u` undotree mapping
+
+`init.lua` maps `<Leader>u` to `:Undotree`, but that command doesn't exist at
+startup: 0.12 ships it as the opt-in `nvim.undotree` plugin under
+`$VIMRUNTIME/pack/dist/opt`.
+
+> Resolved (2026-11-23): added `vim.cmd.packadd('nvim.undotree')` before the
+> mapping; `:Undotree` now exists at startup.
+
+---
+
+*Archived: 2026-11-23 (change nqwurspx)*
+
+# [x] Make the Haskell and Lua `<Leader>d…` keymaps buffer-local
+
+`ftplugin/haskell.lua` (`<Leader>dg`, `<Leader>dt`) and `ftplugin/lua.lua`
+(`<Leader>dt`) set their keymaps globally, so whichever filetype was opened
+last owned `<Leader>dt` in every buffer, and the Haskell `t`-mode maps made
+every terminal hesitate on a comma.
+
+> Resolved (2026-11-23): the ftplugin maps are now `buffer = true` and
+> normal-mode only. The ghcid and cabal-test terminals map their own toggle
+> key on their own buffer in `on_open` (`lua/haskell.lua`), so they can still
+> be toggled shut from inside.
+
+---
+
+*Archived: 2026-11-23 (change nqwurspx)*
+
+# [x] Stop pinning rustfmt to edition 2021
+
+`lua/plugins/editing.lua` overrode conform's `rustfmt` with
+`args = { '--edition', '2021' }`. The built-in reads the edition from
+`Cargo.toml`, so the override formatted 2024-edition crates as 2021.
+
+> Resolved (2026-11-23): deleted the override; conform's built-in is used.
+
+---
+
+*Archived: 2026-11-23 (change nqwurspx)*
+
+# [x] Resolve the `<Leader>w` prefix collision
+
+`<Leader>w` is jump-to-char (mini.jump2d), but `plugin/lsp.lua` mapped
+`<Leader>wa/wr/wl` in every LSP buffer, so the jump had to wait out
+`timeoutlen`.
+
+> Resolved (2026-11-23): the workspace-folder maps moved to `<Leader>Wa`,
+> `<Leader>Wr` and `<Leader>Wl`.
+
+---
+
+*Archived: 2026-11-23 (change nqwurspx)*
+
+# [x] Build nvim-asciidoc-preview's server
+
+The plugin's `server/` had no `node_modules`: the `PackChanged` hook in
+`lua/config/pack.lua` only built telescope-fzf-native, and vim.pack runs no
+build steps of its own.
+
+> Resolved (2026-11-23): the hook now runs
+> `npm install --omit=dev --no-save` in `server/` on install and update. Ran
+> it once by hand for the existing checkout; the server starts and answers
+> HTTP 200.
+
+---
+
 *Archived: 2026-07-07 (change optvrxoo)*
 
 # [x] Fix terminal keymaps never being applied in plugin/terminal.lua

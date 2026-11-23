@@ -50,10 +50,6 @@ conform.setup({
             command = 'jq',
             args = { '.' },
         },
-        rustfmt = {
-            command = 'rustfmt',
-            args = { '--edition', '2021' },
-        },
         erlfmt = {
             command = 'erlfmt',
             args = { '-' },

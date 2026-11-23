@@ -12,8 +12,18 @@ vim.opt.rtp:prepend(vim.fn.expand('~/Work/Tools/canon-languages/nvim'))
 vim.api.nvim_create_autocmd('PackChanged', {
     callback = function(ev)
         local name, kind = ev.data.spec.name, ev.data.kind
-        if name == 'telescope-fzf-native.nvim' and (kind == 'install' or kind == 'update') then
+        if kind ~= 'install' and kind ~= 'update' then
+            return
+        end
+        if name == 'telescope-fzf-native.nvim' then
             vim.system({ 'make' }, { cwd = ev.data.path }):wait()
+        elseif name == 'nvim-asciidoc-preview' then
+            -- The preview is served by a Node app that needs its dependencies.
+            vim.system(
+                { 'npm', 'install', '--omit=dev', '--no-save' },
+                { cwd = ev.data.path .. '/server' }
+            )
+                :wait()
         end
     end,
 })

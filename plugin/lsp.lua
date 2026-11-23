@@ -23,9 +23,11 @@ vim.api.nvim_create_autocmd('LspAttach', {
         local opts = { buffer = ev.buf }
         -- Defaults in 0.12: gd, gD, K, gri, grr, grn, gra, grt, grx, [d, ]d
         vim.keymap.set('n', '<C-k>', vim.lsp.buf.signature_help, opts)
-        vim.keymap.set('n', '<Leader>wa', vim.lsp.buf.add_workspace_folder, opts)
-        vim.keymap.set('n', '<Leader>wr', vim.lsp.buf.remove_workspace_folder, opts)
-        vim.keymap.set('n', '<Leader>wl', function()
+        -- Capital W: lowercase <Leader>w is jump-to-char (mini.jump2d), and a
+        -- <Leader>w prefix here would make it wait out 'timeoutlen'.
+        vim.keymap.set('n', '<Leader>Wa', vim.lsp.buf.add_workspace_folder, opts)
+        vim.keymap.set('n', '<Leader>Wr', vim.lsp.buf.remove_workspace_folder, opts)
+        vim.keymap.set('n', '<Leader>Wl', function()
             vim.print(vim.lsp.buf.list_workspace_folders())
         end, opts)
         vim.keymap.set('n', '<Leader>e', vim.diagnostic.open_float, opts)

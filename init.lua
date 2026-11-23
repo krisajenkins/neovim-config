@@ -52,6 +52,8 @@ vim.cmd('colorscheme molokai')
 
 -- Diagnostics are now handled by LSP plugin mappings
 vim.keymap.set('n', '<Leader>m', ':write<CR>:make<CR>', { desc = '[M]ake' })
+-- :Undotree ships with 0.12 as an opt-in plugin; it has to be packadd-ed.
+vim.cmd.packadd('nvim.undotree')
 vim.keymap.set('n', '<Leader>u', ':Undotree<CR>', { desc = '[U]ndo tree' })
 
 -- Syntax highlighting customisation.
