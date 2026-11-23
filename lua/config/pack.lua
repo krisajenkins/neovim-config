@@ -22,18 +22,8 @@ end
 vim.api.nvim_create_autocmd('PackChanged', {
     callback = function(ev)
         local name, kind = ev.data.spec.name, ev.data.kind
-        if kind ~= 'install' and kind ~= 'update' then
-            return
-        end
-        if name == 'telescope-fzf-native.nvim' then
+        if name == 'telescope-fzf-native.nvim' and (kind == 'install' or kind == 'update') then
             vim.system({ 'make' }, { cwd = ev.data.path }):wait()
-        elseif name == 'nvim-asciidoc-preview' then
-            -- The preview is served by a Node app that needs its dependencies.
-            vim.system(
-                { 'npm', 'install', '--omit=dev', '--no-save' },
-                { cwd = ev.data.path .. '/server' }
-            )
-                :wait()
         end
     end,
 })
@@ -71,8 +61,7 @@ local plugins = {
     'https://github.com/tpope/vim-dadbod',
     'https://github.com/google/executor.nvim',
     'https://github.com/MunifTanjim/nui.nvim',
-    'https://github.com/iamcco/markdown-preview.nvim',
-    'https://github.com/tigion/nvim-asciidoc-preview',
+    'https://github.com/brianhuster/live-preview.nvim',
     'https://github.com/bngarren/checkmate.nvim',
     'https://github.com/hat0uma/csvview.nvim',
 }

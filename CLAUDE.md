@@ -57,7 +57,7 @@ Other directories: `lsp/` (one file per language server), `ftplugin/` (per-filet
 
 - `init.lua` sets core options, then requires `config.pack`
 - `vim.pack.add()` installs anything missing and puts every plugin on the runtimepath; no extra rtp or `package.path` handling is needed
-- Plugins that need a build step (telescope-fzf-native, nvim-asciidoc-preview) get one from the `PackChanged` autocmd at the top of `pack.lua`
+- A plugin that needs a build step (currently only telescope-fzf-native) gets one from the `PackChanged` autocmd at the top of `pack.lua`
 - Remove a plugin by deleting its line from the list and running `:lua vim.pack.del({ 'name' })`, which also updates the lock file
 - Lock file: `nvim-pack-lock.json`
 - Local development plugins are listed in `dev_plugins` at the top of `pack.lua` and prepended to the runtimepath if the directory exists

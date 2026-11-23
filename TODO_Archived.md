@@ -5,6 +5,25 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change rqunmnly)*
+
+# [x] Replace markdown-preview.nvim and nvim-asciidoc-preview with live-preview.nvim
+
+markdown-preview.nvim has been unmaintained since 2024-07.
+brianhuster/live-preview.nvim is pure Lua (no Node), and previews Markdown,
+AsciiDoc, HTML and SVG, so it replaces both plugins and the `npm install`
+build hook in `pack.lua`.
+
+> Resolved (2026-11-23): both plugins are removed and brianhuster/live-
+> preview.nvim installed (34 plugins now). It needs no setup call and no build
+> step, so the `npm install` branch of the `PackChanged` hook is gone too. Use
+> `:LivePreview start` in a Markdown, AsciiDoc, HTML or SVG buffer, and
+> `:LivePreview close` to stop. Checked headlessly for both a `.md` and an
+> `.adoc` file: the server starts and returns a rendered HTML page to a
+> browser-style request. Not looked at in an actual browser.
+
+---
+
 *Archived: 2026-11-23 (change moksqpwt)*
 
 # [x] Point mini.nvim at its new home

@@ -14,13 +14,6 @@ table of `{ key, cmd, name }` and a loop, roughly 60 lines down to 15. While
 there, decide between the two Claude integrations: toggleterm on `<leader>ac`
 / `<C-,>` and claudecode.nvim on `<leader>aC`.
 
-# [ ] Replace markdown-preview.nvim and nvim-asciidoc-preview with live-preview.nvim
-
-markdown-preview.nvim has been unmaintained since 2024-07.
-brianhuster/live-preview.nvim is pure Lua (no Node), and previews Markdown,
-AsciiDoc, HTML and SVG, so it replaces both plugins and the `npm install`
-build hook in `pack.lua`.
-
 # [ ] Replace nvim-dap-ui with nvim-dap-view
 
 igorlfs/nvim-dap-view is the lighter modern UI for nvim-dap and has no

@@ -36,9 +36,9 @@
       "rev": "4e323c324ab55b8a4774d12a99412c8880a174fa",
       "src": "https://github.com/toitware/ide-tools"
     },
-    "markdown-preview.nvim": {
-      "rev": "a923f5fc5ba36a3b17e289dc35dc17f66d0548ee",
-      "src": "https://github.com/iamcco/markdown-preview.nvim"
+    "live-preview.nvim": {
+      "rev": "dad92ae9599f9b19a7dffe7d597d3376c110b818",
+      "src": "https://github.com/brianhuster/live-preview.nvim"
     },
     "mini.nvim": {
       "rev": "3923662bf3d6ca49a9503f8d7196ea0450983e6a",
@@ -55,10 +55,6 @@
     "nvim-allium": {
       "rev": "ae0bade344973347f695991f15dfe76ea0299253",
       "src": "https://github.com/juxt/nvim-allium"
-    },
-    "nvim-asciidoc-preview": {
-      "rev": "c9b7870fe2404e931198e3cf2a2d0f70804904e5",
-      "src": "https://github.com/tigion/nvim-asciidoc-preview"
     },
     "nvim-dap": {
       "rev": "4f5deb110d9ff8994d96c21df95e2271d11214f9",
