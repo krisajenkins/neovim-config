@@ -1,11 +1,13 @@
 -- Neogit (dev plugin)
-require('neogit').setup({})
-vim.keymap.set(
-    'n',
-    '<Leader>gs',
-    ':Neogit cwd=%:p:h<CR>',
-    { desc = 'Git [S]tatus', noremap = true }
-)
+require('utils').with_plugin('neogit', function(neogit)
+    neogit.setup({})
+    vim.keymap.set(
+        'n',
+        '<Leader>gs',
+        ':Neogit cwd=%:p:h<CR>',
+        { desc = 'Git [S]tatus', noremap = true }
+    )
+end)
 
 -- Gitsigns
 require('gitsigns').setup({

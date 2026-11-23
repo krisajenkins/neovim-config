@@ -5,6 +5,36 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change ppnsynrk)*
+
+# [x] Guard dev-plugin loading against missing directories
+
+`lua/config/pack.lua` unconditionally prepends the dev-plugin paths
+(`~/Work/ThirdParty/neogit`, `~/Work/Tools/nvim/…`, `~/Work/Tools/canon-languages/nvim`)
+to the runtimepath, and `lua/plugins/personal.lua` and
+`lua/plugins/tools.lua` then `require()` them unguarded — on a machine where
+those checkouts don't exist, startup dies with an error. nvim-allium already
+has the right pattern (`pcall(require, …)` in `lua/plugins/languages.lua`).
+Fix: only prepend paths that pass `vim.fn.isdirectory()`, and wrap the
+`require('oversight')`, `require('neojj')`, `require('spacetime')`,
+`require('gh-board')` and `require('neogit')` setups in guards that skip (or
+notify) when absent. One hardcoded path
+(`/Users/krisjenkins/Work/ThirdParty/neogit`) should also use `~` expansion
+like its siblings.
+
+> Resolved (2026-11-23): `pack.lua` now lists the checkouts in a `dev_plugins`
+> table (all using `~`) and prepends only those that exist. A new
+> `utils.with_plugin(name, configure)` runs a plugin's setup and keymaps only
+> if its module is on the runtimepath; neogit, oversight, neojj, spacetime and
+> gh-board all go through it. It checks with `vim.loader.find` rather than
+> `pcall(require, …)`, so an error inside a plugin that is present still
+> surfaces, which matters for plugins under development. Missing checkouts are
+> skipped silently. Verified on a scratch copy with the paths pointed at a
+> non-existent directory: clean startup, no dev plugins loaded, the rest of
+> the config intact.
+
+---
+
 *Archived: 2026-11-23 (change rvopyvxt)*
 
 # [x] Remove orphaned, unused and dead plugins and files

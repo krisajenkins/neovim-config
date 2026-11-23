@@ -6,21 +6,6 @@ still defines an unused `purty` formatter entry, and
 purs-tidy, delete the dead `purty` conform entry, and update the LSP setting
 to match so LSP-driven formatting and conform agree.
 
-# [ ] Guard dev-plugin loading against missing directories
-
-`lua/config/pack.lua` unconditionally prepends the dev-plugin paths
-(`~/Work/ThirdParty/neogit`, `~/Work/Tools/nvim/…`, `~/Work/Tools/canon-languages/nvim`)
-to the runtimepath, and `lua/plugins/personal.lua` and
-`lua/plugins/tools.lua` then `require()` them unguarded — on a machine where
-those checkouts don't exist, startup dies with an error. nvim-allium already
-has the right pattern (`pcall(require, …)` in `lua/plugins/languages.lua`).
-Fix: only prepend paths that pass `vim.fn.isdirectory()`, and wrap the
-`require('oversight')`, `require('neojj')`, `require('spacetime')`,
-`require('gh-board')` and `require('neogit')` setups in guards that skip (or
-notify) when absent. One hardcoded path
-(`/Users/krisjenkins/Work/ThirdParty/neogit`) should also use `~` expansion
-like its siblings.
-
 # [ ] Make terminals.lua table-driven
 
 `lua/plugins/terminals.lua` has five near-identical `Terminal:new` + keymap

@@ -1,12 +1,22 @@
 -- Plugin management via vim.pack (Neovim 0.12+)
 
--- Dev plugins via runtimepath
-vim.opt.rtp:prepend('/Users/krisjenkins/Work/ThirdParty/neogit')
-vim.opt.rtp:prepend(vim.fn.expand('~/Work/Tools/nvim/oversight-nvim'))
-vim.opt.rtp:prepend(vim.fn.expand('~/Work/Tools/nvim/spacetime.nvim'))
-vim.opt.rtp:prepend(vim.fn.expand('~/Work/Tools/nvim/gh-board.nvim'))
-vim.opt.rtp:prepend(vim.fn.expand('~/Work/Tools/nvim/neojj'))
-vim.opt.rtp:prepend(vim.fn.expand('~/Work/Tools/canon-languages/nvim'))
+-- Dev plugins, loaded from local checkouts via the runtimepath. A checkout
+-- that isn't on this machine is skipped; its config (which goes through
+-- utils.with_plugin) is then skipped too.
+local dev_plugins = {
+    '~/Work/ThirdParty/neogit',
+    '~/Work/Tools/nvim/oversight-nvim',
+    '~/Work/Tools/nvim/spacetime.nvim',
+    '~/Work/Tools/nvim/gh-board.nvim',
+    '~/Work/Tools/nvim/neojj',
+    '~/Work/Tools/canon-languages/nvim',
+}
+for _, path in ipairs(dev_plugins) do
+    path = vim.fn.expand(path)
+    if vim.fn.isdirectory(path) == 1 then
+        vim.opt.rtp:prepend(path)
+    end
+end
 
 -- Build hooks (must be registered before vim.pack.add)
 vim.api.nvim_create_autocmd('PackChanged', {

@@ -60,7 +60,7 @@ Other directories: `lsp/` (one file per language server), `ftplugin/` (per-filet
 - Plugins that need a build step (telescope-fzf-native, nvim-asciidoc-preview) get one from the `PackChanged` autocmd at the top of `pack.lua`
 - Remove a plugin by deleting its line from the list and running `:lua vim.pack.del({ 'name' })`, which also updates the lock file
 - Lock file: `nvim-pack-lock.json`
-- Local development plugins are loaded via `vim.opt.rtp:prepend(...)` at the top of `pack.lua`
+- Local development plugins are listed in `dev_plugins` at the top of `pack.lua` and prepended to the runtimepath if the directory exists
 
 ### LSP Configuration
 
@@ -111,6 +111,8 @@ Loaded from local checkouts by the runtimepath prepends in `lua/config/pack.lua`
 4. **gh-board.nvim** (`~/Work/Tools/nvim/gh-board.nvim`): GitHub project board viewer
 5. **neogit** (`~/Work/ThirdParty/neogit`): a local checkout of upstream, configured in `tools.lua`
 6. **canon-languages** (`~/Work/Tools/canon-languages/nvim`): language support, no setup call
+
+A checkout that isn't present is skipped, so the config still starts on a machine without them. Configure a dev plugin through `require('utils').with_plugin(name, function(plugin) … end)` rather than a bare `require`, and keep its keymaps inside that callback.
 
 # Finding Plugins
 
