@@ -5,6 +5,24 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change uuuzvnso)*
+
+# [x] Bring CLAUDE.md and docs/plugin-review.md up to date
+
+`CLAUDE.md` still describes blink.cmp (completion is native 0.12 now),
+mini.files and mini.statusline (neither is set up), and says `<Leader>v`
+executes dev code (it restarts Neovim). `docs/plugin-review.md` (2026-01-25)
+describes lazy.nvim specs and a `personal.lua` that no longer exists in that
+form; delete it or regenerate it.
+
+> Resolved (2026-11-23): rewrote `CLAUDE.md` against the config as it stands
+> (native completion and folding, the real `plugin/` and `lsp/` contents,
+> current keymap prefixes, all six development plugins, and the TODO archiving
+> convention). Deleted `docs/plugin-review.md` rather than regenerating it:
+> every recommendation in it had either been done or been overtaken.
+
+---
+
 *Archived: 2026-11-23 (change mqnxznlr)*
 
 # [x] Drop conform formatter overrides that duplicate built-ins

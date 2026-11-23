@@ -45,14 +45,6 @@ add a short comment noting it's experimental and where it came from.
 - `ftdetect/arduino.lua`, `ftdetect/svelte.lua` and the `mojo` line in
   `filetype.lua` duplicate built-in filetype detection. Delete.
 
-# [ ] Bring CLAUDE.md and docs/plugin-review.md up to date
-
-`CLAUDE.md` still describes blink.cmp (completion is native 0.12 now),
-mini.files and mini.statusline (neither is set up), and says `<Leader>v`
-executes dev code (it restarts Neovim). `docs/plugin-review.md` (2026-01-25)
-describes lazy.nvim specs and a `personal.lua` that no longer exists in that
-form; delete it or regenerate it.
-
 # [ ] Make terminals.lua table-driven
 
 `lua/plugins/terminals.lua` has five near-identical `Terminal:new` + keymap

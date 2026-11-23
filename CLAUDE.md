@@ -4,27 +4,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is a modern Neovim configuration using Lua with the built-in `vim.pack` (Neovim 0.12+) as the plugin manager. The configuration emphasizes modularity, with plugins organized into categories based on stability and purpose.
+This is a Neovim 0.12+ configuration in Lua, using the built-in `vim.pack` as the plugin manager. It leans on what core now provides (completion, LSP, folding, commenting, undotree) and adds plugins only where core has no answer. Everything is loaded eagerly at startup; there is no lazy-loading layer.
 
 ## Version Control
 
-We use Jujutsu v0.35 for version control. All commands begin with `jj`.
+We use Jujutsu for version control. All commands begin with `jj`.
 
 ## Key Commands
 
-### Plugin Development
-
 ```bash
 # Format Lua code
-stylua lua/
+stylua lua/ plugin/ ftplugin/ lsp/ init.lua
+
+# Check the config still starts cleanly
+nvim --headless +'lua print(vim.v.errmsg)' +qa
 ```
 
-Development plugins live in `~/Work/Tools/nvim/` and are loaded by prepending them to the runtimepath in `lua/config/pack.lua`.
+- **General build**: `<Leader>m` writes the buffer and runs `:make`
+- **makeprg** is set per filetype in `ftplugin/` (e.g. `zig build`, `cabal build`)
 
-### Build Commands
+## Work Tracking
 
-- **Zig**: `zig build` (configured as makeprg)
-- **General build**: `<Leader>m` keybinding executes `:make`
+Open work is in `TODO.md`, one `# [ ] Title` heading per item (checkmate.nvim format). When an item is done, move it to the top of `TODO_Archived.md` as `# [x]`, stamped with the date and the jj change id that resolved it, followed by a `> Resolved (date): …` note.
 
 ## Architecture
 
@@ -32,54 +33,84 @@ Development plugins live in `~/Work/Tools/nvim/` and are loaded by prepending th
 
 Remote plugins are declared in `lua/config/pack.lua` (the `vim.pack.add` list), which then `require`s the per-category config modules below. Plugin configs are organized by type under `lua/plugins/`:
 
-1. **completion.lua**: Completion engine (blink.cmp) and snippets
-2. **editing.lua**: Text manipulation, formatting (conform.nvim), commenting, surround
-3. **interface.lua**: Themes, mini.nvim modules (icons, clue, files, statusline, notify), trouble.nvim, folding (ufo)
-4. **languages.lua**: Treesitter and language-specific plugins
-5. **navigation.lua**: Telescope, file explorers (dirbuf), code outline (aerial)
-6. **terminals.lua**: Terminal management (toggleterm) with AI agent shortcuts
-7. **tools.lua**: Git (neogit, gitsigns), debugging (DAP), database (dadbod), previews, executor
-8. **personal.lua**: Personal plugin development (loaded from the runtimepath, see `pack.lua`)
+1. **completion.lua**: Native 0.12 autocomplete and LSP completion (no completion plugin)
+2. **editing.lua**: Formatting (conform.nvim), surround, split/join (treesj), code-block editing
+3. **interface.lua**: mini.nvim modules (ai, icons, clue, bracketed, jump2d, trailspace, notify, align, test), trouble.nvim, native folding options
+4. **languages.lua**: Treesitter (highlighting, per-window folds, parser list), Allium, render-markdown, Toit
+5. **navigation.lua**: Telescope, dirbuf, aerial
+6. **terminals.lua**: toggleterm terminals for the shell and AI agents, plus claudecode.nvim
+7. **tools.lua**: Git (neogit, gitsigns), debugging (DAP), executor, checkmate, csvview
+8. **personal.lua**: Personal plugins under development (see below)
 
 Custom config scripts are auto-sourced from `plugin/`:
 
 1. **lsp.lua**: LSP server list (`vim.lsp.enable()`) and `LspAttach` keymaps
 2. **terminal.lua**: Terminal keymaps and `TermOpen` autocmd
-3. **vecgrep.lua**: `:Vecgrep` semantic search command
-4. **yank.lua**: `TextYankPost` highlight autocmd
+3. **vecgrep.lua**: `:Vecgrep` semantic search into the quickfix list
+4. **copy_filename.lua**: `:CopyFilename`
+5. **sort_metrobank_statement.lua**: `:SortMetrobankStatement`
+6. **vim-pipe.vim**: vendored copy of vim-pipe
+
+Other directories: `lsp/` (one file per language server), `ftplugin/` (per-filetype options and buffer-local keymaps), `ftdetect/` and `filetype.lua` (extra filetype detection), `lua/haskell.lua` (shared ghcid / cabal-test terminals).
 
 ### Plugin Loading
 
-- `init.lua` requires `config.pack`, which calls `vim.pack.add()` to install/load remote plugins
-- Local development plugins are loaded via `vim.opt.rtp:prepend(...)` from `~/Work/Tools/nvim/` (and a few other paths) in `lua/config/pack.lua`
+- `init.lua` sets core options, then requires `config.pack`
+- `vim.pack.add()` installs anything missing and puts every plugin on the runtimepath; no extra rtp or `package.path` handling is needed
+- Plugins that need a build step (telescope-fzf-native, nvim-asciidoc-preview) get one from the `PackChanged` autocmd at the top of `pack.lua`
+- Remove a plugin by deleting its line from the list and running `:lua vim.pack.del({ 'name' })`, which also updates the lock file
 - Lock file: `nvim-pack-lock.json`
+- Local development plugins are loaded via `vim.opt.rtp:prepend(...)` at the top of `pack.lua`
 
 ### LSP Configuration
 
-LSP servers are configured using the native `vim.lsp.enable()` API in `plugin/lsp.lua`. Server configs live in `lsp/` directory. Key servers:
+LSP servers are enabled with the native `vim.lsp.enable()` API in `plugin/lsp.lua`. Each server's config is a file in `lsp/`:
 
-- Lua (lua_ls), Rust (rust_analyzer), TypeScript (ts_ls)
-- Haskell (hls), Python (pylsp), Gleam (gleam)
-- Zig (zls), Nix (nil_ls), Erlang (erlangls)
-- Custom Toit server, Mojo, PureScript (purescriptls)
+- Lua (lua_ls), Rust (rust_analyzer), TypeScript/JavaScript (ts_ls), Svelte (svelte)
+- Haskell (hls), PureScript (purescriptls), Gleam (gleam), Erlang (elp)
+- Nix (nil_ls), Zig (zls), C/C++ (clangd), Arduino (arduino_language_server)
+- Python (pylsp), Java (jdtls), Toit (toit), Mojo (mojo)
+
+Language servers and formatters are not installed by this config; they come from the user's Nix profile or each project's `flake.nix`.
+
+### Formatting
+
+conform.nvim, configured in `lua/plugins/editing.lua`, bound to `Œ` (Option-Shift-Q). Prefer conform's built-in formatter definitions; only add an entry under `formatters` when conform doesn't ship one or its behaviour needs to differ, and say why in a comment.
+
+### Folding
+
+Native, no plugin. The global default is indent folds; windows showing a buffer with a treesitter parser and a folds query are switched to `vim.treesitter.foldexpr()` by `lua/plugins/languages.lua`.
 
 ### Key Mappings
 
-- **Leader**: `,` (comma)
-- **Escape**: `jk` in insert mode
-- **Telescope**: `<Leader>g` prefix for most searches
-- **Development**: `<Leader>d` prefix for development tools
-- **Build**: `<Leader>m` for make
-- **Execute**: `<Leader>v` for running development code
+- **Leader**: `,` (comma), also the local leader
+- **Escape**: `jk` in insert and terminal mode
+- **`<Leader>g…`**: Telescope pickers and other "go to" tools (`gs` Neogit, `ge` diagnostics, `gm`/`gn` aerial)
+- **`<Leader>d…`**: Development: DAP (`db`, `dc`, `do`, …), LSP pickers (`dd`, `ds`), and filetype-local tools (`dt`, `dg`)
+- **`<Leader>a…`**: AI agent terminals and claudecode.nvim
+- **`<Leader>j…`**: NeoJJ (`js` status, `jl` log, `ja` annotate)
+- **`<Leader>x…`**: executor.nvim
+- **`<Leader>W…`**: LSP workspace folders
+- **`<Leader>w`**: Jump to character (mini.jump2d)
+- **`<Leader>s`**: Fuzzy search in the current buffer
+- **`<Leader>u`**: Undotree (built-in `nvim.undotree`)
+- **`<Leader>m`**: Write and `:make`
+- **`<Leader>v`**: Save everything and restart Neovim, restoring the session (for reloading a plugin under development)
+- **`<C-e>`**: Toggle the shell terminal; **`<C-,>`**: toggle Claude
+- **`-`**: Open the parent directory (dirbuf)
 
-### Active Development Projects
+Keymaps set from `ftplugin/` must be buffer-local (`buffer = true`).
 
-Personal plugins under active development (configured in `personal.lua`):
+### Development Plugins
 
-1. **oversight-nvim**: Process oversight plugin
-2. **NeoJJ**: Jujutsu integration for Neovim
+Loaded from local checkouts by the runtimepath prepends in `lua/config/pack.lua`, and configured in `personal.lua` unless noted:
 
-Development plugins are loaded from `~/Work/Tools/nvim/` (runtimepath prepends in `lua/config/pack.lua`).
+1. **neojj** (`~/Work/Tools/nvim/neojj`): Jujutsu integration
+2. **oversight-nvim** (`~/Work/Tools/nvim/oversight-nvim`): Process oversight
+3. **spacetime.nvim** (`~/Work/Tools/nvim/spacetime.nvim`): SpacetimeDB
+4. **gh-board.nvim** (`~/Work/Tools/nvim/gh-board.nvim`): GitHub project board viewer
+5. **neogit** (`~/Work/ThirdParty/neogit`): a local checkout of upstream, configured in `tools.lua`
+6. **canon-languages** (`~/Work/Tools/canon-languages/nvim`): language support, no setup call
 
 # Finding Plugins
 
