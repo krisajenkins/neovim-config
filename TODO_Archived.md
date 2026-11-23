@@ -5,6 +5,29 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change wlykqxzr)*
+
+# [x] Replace treesj and nvim-surround with mini.splitjoin and mini.surround
+
+From the "Plugins to try" list:
+
+- mini.splitjoin and mini.surround: already installed in mini.nvim; could
+  replace treesj (7ms of startup) and nvim-surround.
+
+> Resolved (2026-11-23): nvim-surround and treesj are removed (32 plugins now)
+> in favour of `mini.surround` and `mini.splitjoin`, both configured onto the
+> old keys: `ys`/`ds`/`cs`, visual `S` and `yss` for surround, and
+> `<Space>m`/`<Space>s`/`<Space>j` for split/join. Sixteen sample edits were
+> run under the old and new setup. Surround results are identical apart from
+> where the cursor is left after adding. Split/join matches treesj for braces
+> (trailing comma on split, none on join, padded braces, no trailing comma in
+> JSON) thanks to three hooks. Two differences remain: splitting function
+> arguments in parentheses adds no trailing comma, and mini.splitjoin only
+> understands brackets, so it will not split an `if` or a block as treesj did.
+> Startup time is unchanged within noise.
+
+---
+
 *Archived: 2026-11-23 (change rxowtpsz)*
 
 # [x] Make terminals.lua table-driven

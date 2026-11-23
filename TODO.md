@@ -39,8 +39,6 @@ other.
   actionlint).
 - obsidian-nvim/obsidian.nvim: vault notes in Neovim, if the Telekasten
   leftover means that's still wanted.
-- mini.splitjoin and mini.surround: already installed in mini.nvim; could
-  replace treesj (7ms of startup) and nvim-surround.
 
 # [ ] Consider lazy-loading the slow plugin configs
 

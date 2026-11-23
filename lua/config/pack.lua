@@ -32,9 +32,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
 local plugins = {
     'https://github.com/loctvl842/monokai-pro.nvim',
     'https://github.com/stevearc/conform.nvim',
-    'https://github.com/kylechui/nvim-surround',
     'https://github.com/tpope/vim-abolish',
-    'https://github.com/Wansmer/treesj',
     'https://github.com/jmbuhr/otter.nvim',
     'https://github.com/nvim-mini/mini.nvim',
     'https://github.com/folke/trouble.nvim',
