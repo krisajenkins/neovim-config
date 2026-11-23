@@ -15,8 +15,6 @@ nvim-nio dependency, so it drops two plugins.
 
 - julienvincent/hunk.nvim: diff editor for `jj split` / `jj squash -i` inside
   Neovim; complements NeoJJ.
-- folke/lazydev.nvim: replaces the hand-rolled `workspace.library` logic in
-  `lsp/lua_ls.lua` and completes APIs for plugins on the rtp.
 - saecki/crates.nvim: inline versions, features and upgrades in `Cargo.toml`.
 - stevearc/quicker.nvim: editable quickfix list (pairs with `:Vecgrep`,
   `grepprg` and the auto-`cwindow`).

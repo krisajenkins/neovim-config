@@ -32,6 +32,10 @@
       "rev": "4e323c324ab55b8a4774d12a99412c8880a174fa",
       "src": "https://github.com/toitware/ide-tools"
     },
+    "lazydev.nvim": {
+      "rev": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
+      "src": "https://github.com/folke/lazydev.nvim"
+    },
     "live-preview.nvim": {
       "rev": "dad92ae9599f9b19a7dffe7d597d3376c110b818",
       "src": "https://github.com/brianhuster/live-preview.nvim"

@@ -5,6 +5,27 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change rymyvmoq)*
+
+# [x] Try lazydev.nvim for lua_ls
+
+From the "Plugins to try" list:
+
+- folke/lazydev.nvim: replaces the hand-rolled `workspace.library` logic in
+  `lsp/lua_ls.lua` and completes APIs for plugins on the rtp.
+
+> Resolved (2026-11-23): folke/lazydev.nvim is installed and set up in
+> `lua/plugins/languages.lua`, and the `on_init` block in `lsp/lua_ls.lua`
+> that built `workspace.library` by hand is deleted. As before, a project with
+> its own `.luarc.json` is left to its own settings. Compared in
+> `lua/plugins/navigation.lua` under the old config and the new: the `vim` API
+> resolves in both and there are no diagnostics in either, but hovering
+> `require('oil').setup`, `telescope.load_extension` and
+> `require('aerial').setup` went from `unknown` to the real signature and
+> docs.
+
+---
+
 *Archived: 2026-11-23 (change zppmrtky)*
 
 # [x] Choose between the two Claude integrations

@@ -37,6 +37,7 @@ local plugins = {
     'https://github.com/nvim-mini/mini.nvim',
     'https://github.com/folke/trouble.nvim',
     'https://github.com/nvim-treesitter/nvim-treesitter',
+    'https://github.com/folke/lazydev.nvim',
     'https://github.com/juxt/nvim-allium',
     'https://github.com/purescript-contrib/purescript-vim',
     'https://github.com/bakudankun/pico-8.vim',

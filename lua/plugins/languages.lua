@@ -92,6 +92,27 @@ vim.api.nvim_create_autocmd('VimEnter', {
     end,
 })
 
+-- Lazydev: teaches lua_ls about Neovim. It supplies the runtime and `vim`
+-- API types, and adds each plugin's types to the workspace only once a file
+-- actually requires it, so lua_ls isn't indexing every plugin up front.
+require('lazydev').setup({
+    library = {
+        -- vim.uv
+        { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
+    },
+    integrations = {
+        lspconfig = false,
+        cmp = false,
+    },
+    -- A project with its own .luarc.json has made its own arrangements.
+    enabled = function(root_dir)
+        return not (
+            vim.uv.fs_stat(root_dir .. '/.luarc.json')
+            or vim.uv.fs_stat(root_dir .. '/.luarc.jsonc')
+        )
+    end,
+})
+
 -- Allium
 local ok_allium, nvim_allium = pcall(require, 'nvim-allium')
 if ok_allium then
