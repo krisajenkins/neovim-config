@@ -56,7 +56,6 @@ local plugins = {
     'https://github.com/rcarriga/nvim-dap-ui',
     'https://github.com/nvim-neotest/nvim-nio',
     'https://github.com/theHamsta/nvim-dap-virtual-text',
-    'https://github.com/tpope/vim-dadbod',
     'https://github.com/google/executor.nvim',
     'https://github.com/MunifTanjim/nui.nvim',
     'https://github.com/brianhuster/live-preview.nvim',

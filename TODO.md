@@ -21,8 +21,6 @@ nvim-nio dependency, so it drops two plugins.
 - MagicDuck/grug-far.nvim: ripgrep-backed project search and replace.
 - nvim-treesitter/nvim-treesitter-textobjects: queries for function/class
   textobjects via `mini.ai`'s `gen_spec.treesitter`.
-- kristijanhusak/vim-dadbod-ui (and vim-dadbod-completion): connection drawer
-  and saved queries on top of bare dadbod.
 - swaits/zellij-nav.nvim: one set of `<C-h/j/k/l>` across Neovim splits and
   Zellij panes.
 - mfussenegger/nvim-lint: linter counterpart to conform (statix, shellcheck,
@@ -30,7 +28,7 @@ nvim-nio dependency, so it drops two plugins.
 
 # [ ] Consider lazy-loading the slow plugin configs
 
-Startup is about 109ms with everything eager. Largest chunks:
-`plugins.tools` 22ms, `plugins.terminals` 14ms, `plugins.interface` 13ms;
-treesj alone is 7ms. DAP, dadbod, executor and the agent terminals could all
-be set up on first use.
+Startup is about 105ms with everything eager. When measured on 2026-11-23
+(before several plugins were removed, so re-measure first) the largest chunks
+were `plugins.tools` 22ms, `plugins.terminals` 14ms and `plugins.interface`
+13ms. DAP, executor and the agent terminals could all be set up on first use.
