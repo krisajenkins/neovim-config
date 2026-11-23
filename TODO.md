@@ -125,13 +125,6 @@ The repo moved from `echasnovski/mini.nvim` to `nvim-mini/mini.nvim`; the URL
 in `pack.lua` only works by redirect. Changing `src` may need a
 `vim.pack.del` and re-add.
 
-# [ ] Move off archived external tools
-
-- nixpkgs-fmt is archived upstream; switch to `nixfmt` (built into conform).
-  Affects `lua/plugins/editing.lua` and `formatprg` in `ftplugin/nix.lua`.
-- erlang_ls is archived; its successor is ELP (erlang-language-platform).
-  Affects `lsp/erlangls.lua`.
-
 # [ ] Plugins to try
 
 - julienvincent/hunk.nvim: diff editor for `jj split` / `jj squash -i` inside

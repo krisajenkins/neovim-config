@@ -5,6 +5,23 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change qzpzoxrm)*
+
+# [x] Move off archived external tools
+
+- nixpkgs-fmt is archived upstream; switch to `nixfmt` (built into conform).
+  Affects `lua/plugins/editing.lua` and `formatprg` in `ftplugin/nix.lua`.
+- erlang_ls is archived; its successor is ELP (erlang-language-platform).
+  Affects `lsp/erlangls.lua`.
+
+> Resolved (2026-11-23): conform now runs `nixfmt` for Nix, falling back to
+> `nixpkgs_fmt` when nixfmt isn't on the PATH, and `ftplugin/nix.lua` picks
+> `formatprg` the same way. `lsp/erlangls.lua` is replaced by `lsp/elp.lua`
+> (`elp server`). Neither nixfmt nor elp was installed on this machine at the
+> time, so only the fallback path was exercised.
+
+---
+
 *Archived: 2026-11-23 (change qzlzylxw)*
 
 # [x] Delete the redundant rtp/package.path loop in pack.lua

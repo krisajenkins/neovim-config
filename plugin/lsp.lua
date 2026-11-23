@@ -9,7 +9,7 @@ vim.lsp.enable({
     'arduino_language_server',
     'toit',
     'rust_analyzer',
-    'erlangls',
+    'elp',
     'mojo',
     'purescriptls',
     'ts_ls',
