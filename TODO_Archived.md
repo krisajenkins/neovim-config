@@ -5,6 +5,21 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-11-23 (change xpkvzpmx)*
+
+# [x] Fix the treesitter parser list
+
+The `parsers` list in `lua/plugins/languages.lua` has drifted: `rust.so` is
+installed but not listed, and there are no parsers for nix, python, json,
+yaml, bash or zig, so those filetypes (Nix especially) fall back to regex
+syntax. Add them.
+
+> Resolved (2026-11-23): added bash, json, nix, python, rust, yaml and zig to
+> the list (now alphabetical) and installed them; treesitter highlighting
+> starts for all seven filetypes.
+
+---
+
 *Archived: 2026-11-23 (change tooqnkuo)*
 
 # [x] Replace nvim-ufo with native folding

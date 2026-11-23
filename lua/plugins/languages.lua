@@ -35,22 +35,29 @@ vim.api.nvim_create_autocmd('BufWinEnter', {
 
 -- Treesitter parser installation (deferred to avoid slowing startup)
 local parsers = {
+    'bash',
     'gleam',
     'haskell',
     'html',
     'javascript',
-    'lua',
+    'json',
     'kdl',
+    'lua',
     'markdown_inline',
+    'nix',
+    'purescript',
+    'python',
+    'rust',
     'sql',
     'svelte',
     'toml',
-    'unison',
-    'purescript',
     'typescript',
+    'unison',
     'vhs',
     'vim',
     'vimdoc',
+    'yaml',
+    'zig',
 }
 
 -- Register the Allium parser with the new nvim-treesitter API. nvim-allium

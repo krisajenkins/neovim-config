@@ -69,13 +69,6 @@ table of `{ key, cmd, name }` and a loop, roughly 60 lines down to 15. While
 there, decide between the two Claude integrations: toggleterm on `<leader>ac`
 / `<C-,>` and claudecode.nvim on `<leader>aC`.
 
-# [ ] Fix the treesitter parser list
-
-The `parsers` list in `lua/plugins/languages.lua` has drifted: `rust.so` is
-installed but not listed, and there are no parsers for nix, python, json,
-yaml, bash or zig, so those filetypes (Nix especially) fall back to regex
-syntax. Add them.
-
 # [ ] Replace dirbuf.nvim with oil.nvim
 
 dirbuf.nvim has had no commits since 2022-10. oil.nvim (stevearc, as with
