@@ -41,6 +41,7 @@ Remote plugins are declared in `lua/config/pack.lua` (the `vim.pack.add` list), 
 6. **terminals.lua**: toggleterm terminals for the shell and AI agents
 7. **tools.lua**: Git (neogit, gitsigns), debugging (DAP), executor, checkmate, csvview, obsidian.nvim (the `~/Work/Notes` vault)
 8. **personal.lua**: Personal plugins under development (see below)
+9. **email.lua**: Not a plugin: runs neomd (a TUI mail client from the nix-kris profile) in a floating toggleterm. Loaded after `terminals.lua`
 
 Custom config scripts are auto-sourced from `plugin/`:
 
@@ -96,6 +97,7 @@ Native, no plugin. The global default is indent folds; windows showing a buffer 
 - **`<Leader>s`**: Fuzzy search in the current buffer
 - **`<Leader>u`**: Undotree (built-in `nvim.undotree`)
 - **`<Leader>m`**: Write and `:make`
+- **`<Leader>M`**: Toggle the neomd mail terminal
 - **`<Leader>v`**: Save everything and restart Neovim, restoring the session (for reloading a plugin under development)
 - **`<C-e>`**: Toggle the shell terminal; **`<C-,>`**: toggle Claude
 - **`-`**: Open the parent directory (oil)
