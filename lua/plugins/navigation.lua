@@ -78,6 +78,45 @@ require('oil').setup({
 vim.keymap.set('n', '-', '<Cmd>Oil<CR>', { desc = 'Open parent directory' })
 
 -- Aerial
-require('aerial').setup({})
+-- In TS/JS, most top-level definitions are `export const x = wrapper(...)`, which
+-- symbol providers report as a Variable/Constant. Aerial's default filter_kind
+-- hides those and promotes their children, so you'd see "foo() callback"
+-- instead of the name. Show them, but only at the top level so local consts
+-- inside function bodies don't clutter the outline.
+local default_kinds = {
+    'Class',
+    'Constructor',
+    'Enum',
+    'Function',
+    'Interface',
+    'Module',
+    'Method',
+    'Struct',
+}
+local js_kinds = vim.list_extend({ 'Variable', 'Constant' }, default_kinds)
+local js_filetypes = {
+    typescript = true,
+    typescriptreact = true,
+    javascript = true,
+    javascriptreact = true,
+}
+require('aerial').setup({
+    filter_kind = {
+        ['_'] = default_kinds,
+        typescript = js_kinds,
+        typescriptreact = js_kinds,
+        javascript = js_kinds,
+        javascriptreact = js_kinds,
+    },
+    post_parse_symbol = function(bufnr, item, _ctx)
+        if
+            js_filetypes[vim.bo[bufnr].filetype]
+            and (item.kind == 'Variable' or item.kind == 'Constant')
+        then
+            return item.level == 0
+        end
+        return true
+    end,
+})
 vim.keymap.set('n', '<Leader>gm', '<cmd>AerialToggle!<CR>', { desc = 'Toggle Aerial' })
 vim.keymap.set('n', '<Leader>gn', '<cmd>AerialNavToggle<CR>', { desc = 'Toggle Aerial Nav' })
