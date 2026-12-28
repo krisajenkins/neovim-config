@@ -45,6 +45,7 @@ local agents = {
     { key = 'o', name = 'OpenCode', cmd = 'opencode', count = 4 },
     { key = 'x', name = 'Codex', cmd = 'codex', count = 5 },
     { key = 'f', name = 'Claude (Fable)', cmd = 'claude --model=fable', count = 6 },
+    { key = 'p', name = 'Pi', cmd = 'pi', count = 8 }, -- 7 is neomd, in email.lua
 }
 
 local agent_terms = {}
