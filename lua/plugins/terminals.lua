@@ -41,7 +41,6 @@ vim.keymap.set({ 'n', 't' }, '<C-e>', '<Cmd>1ToggleTerm<CR>', { desc = 'Toggle S
 -- agent keeps its terminal across a config reload.
 local agents = {
     { key = 'c', name = 'Claude', cmd = 'claude', count = 2 },
-    { key = 'g', name = 'Gemini', cmd = 'gemini', count = 3 },
     { key = 'o', name = 'OpenCode', cmd = 'opencode', count = 4 },
     { key = 'x', name = 'Codex', cmd = 'codex', count = 5 },
     { key = 'f', name = 'Claude (Fable)', cmd = 'claude --model=fable', count = 6 },

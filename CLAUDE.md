@@ -47,10 +47,9 @@ Custom config scripts are auto-sourced from `plugin/`:
 
 1. **lsp.lua**: LSP server list (`vim.lsp.enable()`) and `LspAttach` keymaps
 2. **terminal.lua**: Terminal keymaps and `TermOpen` autocmd
-3. **vecgrep.lua**: `:Vecgrep` semantic search into the quickfix list
-4. **copy_filename.lua**: `:CopyFilename`
-5. **sort_metrobank_statement.lua**: `:SortMetrobankStatement`
-6. **vim-pipe.vim**: vendored copy of vim-pipe
+3. **copy_filename.lua**: `:CopyFilename`
+4. **sort_metrobank_statement.lua**: `:SortMetrobankStatement`
+5. **vim-pipe.vim**: vendored copy of vim-pipe
 
 Other directories: `lsp/` (one file per language server), `ftplugin/` (per-filetype options and buffer-local keymaps), `filetype.lua` (filetype detection for extensions Neovim doesn't know, or that should map differently), `lua/haskell.lua` (shared ghcid / cabal-test terminals).
 
