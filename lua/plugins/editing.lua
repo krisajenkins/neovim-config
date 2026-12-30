@@ -14,8 +14,10 @@ conform.setup({
         haskell = { 'fourmolu' },
         javascript = { 'prettier' },
         json = { 'jq' },
+        jsonl = { 'jq_lines' },
         lua = { 'stylua' },
-        markdown = { 'mdformat' },
+        -- Not mdformat: without plugins it mangles frontmatter and [[a|b]] links.
+        markdown = { 'prettier' },
         mojo = { 'mojo_format' },
         kotlin = { 'ktfmt' },
         kdl = { 'kdlfmt' },
@@ -41,6 +43,11 @@ conform.setup({
         jq = {
             command = 'jq',
             args = { '.' },
+        },
+        -- JSON Lines: one record per line, so the output must stay compact.
+        jq_lines = {
+            command = 'jq',
+            args = { '-c', '.' },
         },
         dhall = {
             command = 'dhall',

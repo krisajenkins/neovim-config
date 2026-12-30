@@ -1,3 +1,6 @@
+-- JSON Lines has no parser of its own; the JSON one accepts many top-level values.
+vim.treesitter.language.register('json', 'jsonl')
+
 -- Fold the current window by treesitter, if its buffer has a running parser
 -- and the language ships a folds query. Otherwise leave the global default
 -- (indent folds, see lua/plugins/interface.lua) alone.
