@@ -36,7 +36,7 @@ Remote plugins are declared in `lua/config/pack.lua` (the `vim.pack.add` list), 
 1. **completion.lua**: Native 0.12 autocomplete and LSP completion (no completion plugin)
 2. **editing.lua**: Formatting (conform.nvim), mini.surround (on the vim-surround keys), mini.splitjoin
 3. **interface.lua**: mini.nvim modules (ai, icons, clue, bracketed, jump2d, trailspace, notify, align, test), trouble.nvim, native folding options
-4. **languages.lua**: Treesitter (highlighting, per-window folds, parser list), lazydev (Neovim and plugin types for lua_ls), Allium, render-markdown, otter (LSP in embedded code blocks), Toit
+4. **languages.lua**: Treesitter (highlighting, per-window folds, parser list), lazydev (Neovim and plugin types for lua_ls), Allium, crates.nvim (`Cargo.toml` versions and upgrades), render-markdown, otter (LSP in embedded code blocks), Toit
 5. **navigation.lua**: Telescope, oil, aerial
 6. **terminals.lua**: toggleterm terminals for the shell and AI agents
 7. **tools.lua**: Git (neogit, gitsigns), debugging (DAP), executor, checkmate, csvview, obsidian.nvim (the `~/Work/Notes` vault)

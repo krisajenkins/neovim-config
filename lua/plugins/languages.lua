@@ -150,6 +150,11 @@ vim.keymap.set(
     { desc = '[R]un [O]tter (LSP in code blocks)' }
 )
 
+-- Crates: dependency versions and available upgrades inline in Cargo.toml. It
+-- runs an in-process language server, so the usual LSP keys cover the rest: K
+-- for crate/version/feature details, gra to upgrade, and native completion.
+require('crates').setup({})
+
 -- Toit IDE tools
 vim.api.nvim_create_autocmd('FileType', {
     pattern = 'toit',

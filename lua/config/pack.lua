@@ -62,6 +62,7 @@ local plugins = {
     'https://github.com/bngarren/checkmate.nvim',
     'https://github.com/hat0uma/csvview.nvim',
     'https://github.com/obsidian-nvim/obsidian.nvim',
+    'https://github.com/saecki/crates.nvim',
 }
 
 -- Install any missing plugins, and put them all on the runtimepath

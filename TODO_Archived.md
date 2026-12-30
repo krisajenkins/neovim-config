@@ -5,6 +5,21 @@ change id that resolved it.
 
 ---
 
+*Archived: 2026-12-30 (change rlsuznxy)*
+
+# [x] Try crates.nvim for Cargo.toml
+
+From the "Plugins to try" list:
+
+- saecki/crates.nvim: inline versions, features and upgrades in `Cargo.toml`.
+
+> Resolved (2026-12-30): saecki/crates.nvim is installed and set up in
+> `lua/plugins/languages.lua` with its defaults. Its in-process language
+> server answers the existing LSP keys (`K`, `gra`) and native completion, so
+> it needed no keymaps of its own.
+
+---
+
 *Archived: 2026-11-23 (change rymyvmoq)*
 
 # [x] Try lazydev.nvim for lua_ls

@@ -15,7 +15,6 @@ nvim-nio dependency, so it drops two plugins.
 
 - julienvincent/hunk.nvim: diff editor for `jj split` / `jj squash -i` inside
   Neovim; complements NeoJJ.
-- saecki/crates.nvim: inline versions, features and upgrades in `Cargo.toml`.
 - stevearc/quicker.nvim: editable quickfix list (pairs with
   `grepprg` and the auto-`cwindow`).
 - MagicDuck/grug-far.nvim: ripgrep-backed project search and replace.
