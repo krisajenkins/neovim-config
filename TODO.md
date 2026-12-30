@@ -26,9 +26,9 @@ nvim-nio dependency, so it drops two plugins.
 - mfussenegger/nvim-lint: linter counterpart to conform (statix, shellcheck,
   actionlint).
 
-# [ ] Consider lazy-loading the slow plugin configs
+# [ ] Consider lazy-loading the remaining slow plugin configs
 
-Startup is about 105ms with everything eager. When measured on 2026-11-23
-(before several plugins were removed, so re-measure first) the largest chunks
-were `plugins.tools` 22ms, `plugins.terminals` 14ms and `plugins.interface`
-13ms. DAP, executor and the agent terminals could all be set up on first use.
+DAP and obsidian.nvim are now set up on first use (2026-12-30, via
+`lazy_setup` in `lua/utils.lua`), which took about a quarter off startup.
+executor and the agent terminals are the remaining candidates; re-measure
+first.

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is a Neovim 0.12+ configuration in Lua, using the built-in `vim.pack` as the plugin manager. It leans on what core now provides (completion, LSP, folding, commenting, undotree) and adds plugins only where core has no answer. Everything is loaded eagerly at startup; there is no lazy-loading layer.
+This is a Neovim 0.12+ configuration in Lua, using the built-in `vim.pack` as the plugin manager. It leans on what core now provides (completion, LSP, folding, commenting, undotree) and adds plugins only where core has no answer. Plugins are set up eagerly at startup, except DAP and obsidian.nvim, which are set up on first use through `require('utils').lazy_setup`.
 
 ## Version Control
 

@@ -21,38 +21,44 @@ require('gitsigns').setup({
     },
 })
 
--- DAP (Debug Adapter Protocol)
-local dap = require('dap')
-dap.adapters.python = {
-    type = 'executable',
-    command = 'python',
-    args = { '-m', 'debugpy.adapter' },
-}
-dap.configurations.python = {
-    {
-        type = 'python',
-        name = 'Launch File',
-        request = 'launch',
-        program = '${file}',
-    },
-}
-vim.keymap.set('n', '<Leader>db', dap.toggle_breakpoint, { desc = '[D]ebug [B]reakpoint' })
-vim.keymap.set('n', '<Leader>dr', dap.repl.toggle, { desc = '[D]ebug [R]epl' })
-vim.keymap.set('n', '<Leader>dc', dap.continue, { desc = '[D]ebug [C]ontinue' })
-vim.keymap.set('n', '<Leader>do', dap.step_over, { desc = '[D]ebug step [O]ver' })
-vim.keymap.set('n', '<Leader>du', dap.step_out, { desc = '[D]ebug step o[U]t' })
-vim.keymap.set('n', '<Leader>di', dap.step_into, { desc = '[D]ebug step [I]nto' })
+-- DAP (Debug Adapter Protocol). Set up on first use: it's slow to load and
+-- most sessions never debug anything.
+local load_dap = require('utils').lazy_setup('plugin/dap.lua', '^Dap', function()
+    local dap = require('dap')
+    dap.adapters.python = {
+        type = 'executable',
+        command = 'python',
+        args = { '-m', 'debugpy.adapter' },
+    }
+    dap.configurations.python = {
+        {
+            type = 'python',
+            name = 'Launch File',
+            request = 'launch',
+            program = '${file}',
+        },
+    }
+    require('dapui').setup()
+    require('nvim-dap-virtual-text').setup({})
+end)
 
--- DAP UI
-local dapui = require('dapui')
-dapui.setup()
-vim.keymap.set('n', '<Leader>dp', dapui.toggle, { desc = '[D]ebug [P]anels' })
-vim.keymap.set('n', '<Leader>dh', function()
-    dapui.float_element('scopes')
-end, { desc = '[D]ebug [H]over scopes' })
+local function map_dap(keys, desc, fn)
+    vim.keymap.set('n', '<Leader>' .. keys, function()
+        load_dap()
+        fn()
+    end, { desc = desc })
+end
 
--- DAP Virtual Text
-require('nvim-dap-virtual-text').setup({})
+-- stylua: ignore start
+map_dap('db', '[D]ebug [B]reakpoint', function() require('dap').toggle_breakpoint() end)
+map_dap('dr', '[D]ebug [R]epl', function() require('dap').repl.toggle() end)
+map_dap('dc', '[D]ebug [C]ontinue', function() require('dap').continue() end)
+map_dap('do', '[D]ebug step [O]ver', function() require('dap').step_over() end)
+map_dap('du', '[D]ebug step o[U]t', function() require('dap').step_out() end)
+map_dap('di', '[D]ebug step [I]nto', function() require('dap').step_into() end)
+map_dap('dp', '[D]ebug [P]anels', function() require('dapui').toggle() end)
+map_dap('dh', '[D]ebug [H]over scopes', function() require('dapui').float_element('scopes') end)
+-- stylua: ignore end
 
 -- Executor
 local executor = require('executor')
@@ -85,29 +91,45 @@ require('csvview').setup({
 })
 
 -- Obsidian: work with the notes vault from Neovim (links, backlinks, search,
--- new notes). Only set up where the vault exists.
+-- new notes). Only set up where the vault exists, and only once a note is
+-- opened or an :Obsidian command is run (the keymaps below all run one).
 local obsidian_vault = vim.fn.expand('~/Work/Notes')
 if vim.fn.isdirectory(obsidian_vault) == 1 then
-    require('obsidian').setup({
-        legacy_commands = false,
-        workspaces = {
-            { name = 'notes', path = obsidian_vault },
-        },
-        -- Name new notes after their title, as the vault already does
-        -- ("Some Title.md"), rather than the default timestamp id.
-        note_id_func = function(title)
-            title = title and vim.trim(title) or ''
-            if title == '' then
-                return require('obsidian.builtin').zettel_id()
-            end
-            return (title:gsub('[/\\:]', '-'))
-        end,
-        -- Leave notes as written: don't add or rewrite frontmatter on save.
-        frontmatter = { enabled = false },
-        -- The concealing UI needs 'conceallevel' 1-2 (it's 0 here), and
-        -- render-markdown's <Leader>rm toggle already covers it.
-        ui = { enable = false },
-        footer = { enabled = false },
+    local load_obsidian = require('utils').lazy_setup(
+        'plugin/obsidian.lua',
+        '^Obsidian$',
+        function()
+            require('obsidian').setup({
+                legacy_commands = false,
+                workspaces = {
+                    { name = 'notes', path = obsidian_vault },
+                },
+                -- Name new notes after their title, as the vault already does
+                -- ("Some Title.md"), rather than the default timestamp id.
+                note_id_func = function(title)
+                    title = title and vim.trim(title) or ''
+                    if title == '' then
+                        return require('obsidian.builtin').zettel_id()
+                    end
+                    return (title:gsub('[/\\:]', '-'))
+                end,
+                -- Leave notes as written: don't add or rewrite frontmatter on save.
+                frontmatter = { enabled = false },
+                -- The concealing UI needs 'conceallevel' 1-2 (it's 0 here), and
+                -- render-markdown's <Leader>rm toggle already covers it.
+                ui = { enable = false },
+                footer = { enabled = false },
+            })
+        end
+    )
+
+    -- BufReadPre, not FileType: setup registers its own FileType autocmd, which
+    -- has to exist before this buffer's filetype is detected.
+    vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
+        desc = 'Set up obsidian.nvim on opening a note from the vault',
+        pattern = obsidian_vault .. '/*.md',
+        once = true,
+        callback = load_obsidian,
     })
 
     vim.keymap.set(
