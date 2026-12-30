@@ -4,7 +4,9 @@
 vim.keymap.set('i', 'jk', '<esc>', { noremap = true })
 vim.g.mapleader = ','
 vim.g.maplocalleader = ','
-vim.opt.diffopt = 'iwhite,filler,context:20,algorithm:histogram,inline:word'
+-- 'internal' matters: without it Neovim shells out to diff(1), which ignores
+-- 'algorithm'.
+vim.opt.diffopt = 'internal,iwhite,filler,context:20,algorithm:histogram,inline:word'
 vim.opt.pumborder = 'single'
 vim.opt.winborder = 'rounded'
 vim.opt.exrc = true
